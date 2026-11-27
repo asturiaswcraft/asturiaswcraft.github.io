@@ -676,6 +676,9 @@ section[id] { scroll-margin-top: 12px; }
 .red__texto strong { font-size: 15px; font-weight: 900; }
 .red__texto small { color: var(--muted); font-size: 13px; }
 .red__flecha { color: var(--blue); font-weight: 900; font-size: 16px; }
+/* En Equipo: centrada y estrecha, justo debajo de las personas en pausa */
+.red__titulo { text-align: center; margin-top: 28px; }
+#equipo .red { max-width: 400px; margin: 0 auto; }
 @media (max-width: 480px) {
   .red { gap: 10px; padding: 7px 12px 7px 7px; }
   .red__logo { width: 36px; height: 36px; }
