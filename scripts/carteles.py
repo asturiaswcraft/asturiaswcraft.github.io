@@ -1,0 +1,298 @@
+#!/usr/bin/env python3
+"""Genera carteles.html: todos los carteles de los eventos de Saraos, por temporadas.
+
+- Lee los eventos pasados con la API pública de Saraos y los próximos desde la
+  página de la comunidad.
+- El cartel es la imagen destacada del evento o, si no tiene, la primera imagen
+  de su descripción (imgur, adjuntos de GitHub...).
+- Guarda copias ligeras en assets/carteles/ y reescribe carteles.html.
+- Con --originales CARPETA guarda además los carteles a tamaño original,
+  ordenados por temporada (para archivarlos fuera del repositorio).
+
+Si algo falla al leer Saraos, termina con error sin tocar ningún fichero.
+"""
+
+from __future__ import annotations
+
+import argparse
+import html
+import io
+import json
+import re
+import sys
+import urllib.parse
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from actualizar_eventos import (  # noqa: E402
+    BASE, COMUNIDAD, MADRID, MESES_CORTOS, ciudad_de, descargar, leer_evento, texto,
+)
+from temas import puntuar  # noqa: E402
+
+COMUNIDAD_ID = "e8c89547-f3d3-4e86-abe3-24da616e1f50"
+API = f"{BASE}/api/communities/{COMUNIDAD_ID}/events"
+ANCHO_WEB = 1000
+PRIMERA_TEMPORADA = 2023  # la temporada 1 empezó en 2023-24
+
+RAIZ = Path(__file__).resolve().parent.parent
+PAGINA = RAIZ / "carteles.html"
+DIR_WEB = RAIZ / "assets" / "carteles"
+
+
+@dataclass
+class Cartel:
+    url_evento: str
+    titulo: str
+    inicio: datetime
+    ciudad: str
+    imagen: str
+    proximo: bool = False
+    descripcion: str = ""
+    fichero: str = ""
+    datos_web: bytes = b""
+    datos_orig: bytes = b""
+    ext_orig: str = ""
+
+
+def temporada(f: datetime) -> tuple[int, str]:
+    """Las temporadas van de septiembre a junio."""
+    inicio = f.year if f.month >= 9 else f.year - 1
+    return inicio - PRIMERA_TEMPORADA + 1, f"{inicio}–{str(inicio + 1)[-2:]}"
+
+
+def limpiar(titulo: str) -> str:
+    t = re.sub(r"\s+", " ", titulo).strip()
+    # "{ASC} - noviembre: Título" / "Asturias Software Crafters – Febrero – Título"
+    t2 = re.sub(r"^(\{ASC\}|Asturias Software Crafters)\s*[-–:]\s*[A-Za-záéíóúñ]+\s*[-–:]?\s*", "", t, flags=re.I)
+    anterior = None
+    while anterior != t2:
+        anterior = t2
+        t2 = re.sub(r"\s*(\[[^\]]*\]|\([^)]*\))\s*$", "", t2).strip()
+    t2 = t2.strip(' "“”-–:')
+    if t2:
+        return t2
+    # Sin título propio ("… - Mayo (MEET & TECH)"): nos quedamos con mes y formato
+    resto = re.sub(r"^(\{ASC\}|Asturias Software Crafters)\s*[-–:]\s*", "", t, flags=re.I)
+    return re.sub(r"\s*\[[^\]]*\]\s*$", "", resto).strip() or t
+
+
+def imagen_de(ev: dict) -> str:
+    img = ev.get("featuredImageUrl") or ""
+    if img:
+        return urllib.parse.urljoin(BASE, img)
+    m = re.search(r"!\[[^\]]*\]\((https?://[^)\s]+)\)", ev.get("description") or "")
+    return m.group(1) if m else ""
+
+
+def eventos_pasados() -> list[Cartel]:
+    ahora = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    out, skip = [], 0
+    while True:
+        q = urllib.parse.urlencode({"before": ahora, "skip": skip, "take": 50})
+        datos = json.loads(texto(f"{API}?{q}"))
+        for ev in datos["data"]:
+            inicio = datetime.fromisoformat(ev["startAt"].replace("Z", "+00:00")).astimezone(MADRID)
+            lugar = ev.get("place") or {}
+            out.append(Cartel(
+                url_evento=f"{BASE}{COMUNIDAD}/events/{ev['slug']}",
+                titulo=limpiar(ev["title"]),
+                inicio=inicio,
+                ciudad=ciudad_de(lugar.get("address") or "", lugar.get("name") or "") if lugar else "Online",
+                imagen=imagen_de(ev),
+                descripcion=ev.get("description") or "",
+            ))
+        if not datos.get("meta", {}).get("hasMore"):
+            break
+        skip += len(datos["data"])
+    return out
+
+
+def eventos_proximos() -> list[Cartel]:
+    ahora = datetime.now(MADRID)
+    out = []
+    rutas = list(dict.fromkeys(re.findall(rf'href="({re.escape(COMUNIDAD)}/events/[^"/?#]+)"', texto(BASE + COMUNIDAD))))
+    for r in rutas[:4]:
+        try:
+            ev = leer_evento(r, ahora.date())
+        except Exception as exc:
+            print(f"Aviso: se omite {r}: {exc}", file=sys.stderr)
+            continue
+        if ev.inicio and (ev.fin or ev.inicio) > ahora:
+            out.append(Cartel(ev.url, ev.titulo, ev.inicio, ev.ciudad, ev.cartel_url, proximo=True))
+    return out
+
+
+def preparar_imagen(c: Cartel) -> None:
+    if not c.imagen:
+        return
+    datos, tipo = descargar(c.imagen)
+    c.datos_orig = datos
+    c.ext_orig = {"image/webp": "webp", "image/png": "png", "image/jpeg": "jpg", "image/gif": "gif"}.get(tipo.split(";")[0], "jpg")
+    c.fichero = f"{c.inicio:%Y-%m-%d}.webp"
+    try:
+        from PIL import Image
+
+        img = Image.open(io.BytesIO(datos)).convert("RGB")
+        if img.width > ANCHO_WEB:
+            img = img.resize((ANCHO_WEB, round(img.height * ANCHO_WEB / img.width)), Image.LANCZOS)
+        salida = io.BytesIO()
+        img.save(salida, "WEBP", quality=82)
+        c.datos_web = salida.getvalue()
+    except ImportError:
+        c.fichero = f"{c.inicio:%Y-%m-%d}.{c.ext_orig}"
+        c.datos_web = datos
+
+
+def tarjeta(c: Cartel) -> str:
+    e = html.escape
+    fecha = f"{c.inicio.day} {MESES_CORTOS[c.inicio.month - 1]} {c.inicio.year}"
+    meta = ("Próximo · " if c.proximo else "") + f"{fecha} · 📍 {c.ciudad}"
+    if c.fichero:
+        imagen = f'<img src="assets/carteles/{e(c.fichero)}" alt="Cartel: {e(c.titulo)}" loading="lazy" width="1000" height="563">'
+    else:
+        imagen = '<span class="poster__vacio"><img src="assets/logo.png" alt="" width="96" height="96"></span>'
+    return (
+        f'          <li><a class="poster{" poster--proximo" if c.proximo else ""}" href="{e(c.url_evento)}" target="_blank" rel="noopener">\n'
+        f'            {imagen}\n'
+        f'            <span class="poster__body"><span class="poster__meta">{e(meta)}</span>'
+        f'<span class="poster__title">{e(c.titulo)}</span></span>\n'
+        f'          </a></li>\n'
+    )
+
+
+def nube(carteles: list[Cartel]) -> str:
+    temas = puntuar([(c.titulo, c.descripcion) for c in carteles])
+    if not temas:
+        return ""
+    maximo = temas[0][1]
+    palabras = ""
+    # orden alfabético: así los tamaños quedan mezclados, como una nube
+    for i, (tema, puntos) in enumerate(sorted(temas, key=lambda kv: kv[0].lower())):
+        nivel = 1 + round(4 * (puntos - 1) / max(1, maximo - 1))  # 1..5
+        palabras += f'<li class="topic topic--{nivel}">{html.escape(tema)}</li>'
+    return (
+        '    <section class="section topics-wrap" aria-labelledby="temas-titulo">\n'
+        '      <div class="topics-box">\n'
+        '        <h2 class="section__title" id="temas-titulo"><span class="brace">{</span>¿De qué hablamos?<span class="brace">}</span></h2>\n'
+        f'        <ul class="topics">{palabras}</ul>\n'
+        '      </div>\n'
+        '    </section>\n\n'
+    )
+
+
+def pagina(carteles: list[Cartel], css_v: str) -> str:
+    por_temp: dict[int, list[Cartel]] = {}
+    etiquetas: dict[int, str] = {}
+    for c in carteles:
+        n, etiqueta = temporada(c.inicio)
+        por_temp.setdefault(n, []).append(c)
+        etiquetas[n] = etiqueta
+    nav = "".join(f'<a href="#temporada-{n}">T{n}</a>' for n in sorted(por_temp, reverse=True))
+    secciones = ""
+    for n in sorted(por_temp, reverse=True):
+        lista = sorted(por_temp[n], key=lambda c: c.inicio, reverse=True)
+        secciones += (
+            f'    <section class="section season" id="temporada-{n}">\n'
+            f'      <h2 class="section__title season__title"><span class="season__name"><span class="brace">{{</span>Temporada {n}<span class="brace">}}</span></span>'
+            f' <span class="season__years">{etiquetas[n]} · {len(lista)} evento{"s" if len(lista) != 1 else ""}</span></h2>\n'
+            f'      <ul class="posters">\n{"".join(tarjeta(c) for c in lista)}      </ul>\n'
+            f'    </section>\n\n'
+        )
+    return f'''<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carteles · ASC</title>
+  <meta name="description" content="Todos los carteles de los eventos de Asturias Software Crafters, temporada a temporada.">
+  <link rel="canonical" href="https://asturiascrafters.com/carteles.html">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800;6..12,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v={css_v}">
+</head>
+<body class="archive">
+  <!-- Generado por scripts/carteles.py: no editar a mano -->
+  <header class="archive__top">
+    <a class="archive__home" href="./">← Volver</a>
+    <nav class="archive__nav" aria-label="Temporadas">{nav}</nav>
+  </header>
+
+  <main>
+    <h1 class="visually-hidden">Carteles de Asturias Software Crafters</h1>
+
+{nube(carteles)}{secciones}  </main>
+
+  <footer class="footer">
+    <img src="assets/logo-horizontal.png" alt="Asturias Software Crafters" class="footer__logo" width="730" height="245">
+    <p>{{ASC}} © {datetime.now(MADRID).year}</p>
+  </footer>
+</body>
+</html>
+'''
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--originales", type=Path, help="carpeta donde guardar los carteles a tamaño original")
+    args = ap.parse_args()
+
+    carteles = eventos_pasados() + eventos_proximos()
+    vistos, unicos = set(), []
+    for c in carteles:
+        clave = c.inicio.date()
+        if clave not in vistos:
+            vistos.add(clave)
+            unicos.append(c)
+    if len(unicos) < 5:
+        print(f"Solo se leyeron {len(unicos)} eventos; no se cambia nada.", file=sys.stderr)
+        return 1
+
+    for c in unicos:
+        try:
+            preparar_imagen(c)
+        except Exception as exc:  # un cartel roto no debe tumbar el resto
+            print(f"Aviso: sin cartel para {c.inicio:%Y-%m-%d}: {exc}", file=sys.stderr)
+
+    css_v = re.search(r'styles\.css\?v=([^"]+)"', (RAIZ / "index.html").read_text(encoding="utf-8"))
+    nuevo = pagina(unicos, css_v.group(1) if css_v else "1")
+
+    # Escribir solo al final
+    DIR_WEB.mkdir(parents=True, exist_ok=True)
+    usados = {c.fichero for c in unicos if c.fichero}
+    for c in unicos:
+        if c.fichero:
+            destino = DIR_WEB / c.fichero
+            if not destino.exists() or destino.read_bytes() != c.datos_web:
+                destino.write_bytes(c.datos_web)
+    for f in DIR_WEB.iterdir():
+        if f.is_file() and f.name not in usados:
+            f.unlink()
+    if not PAGINA.exists() or PAGINA.read_text(encoding="utf-8") != nuevo:
+        PAGINA.write_text(nuevo, encoding="utf-8")
+
+    if args.originales:
+        for c in unicos:
+            if not c.datos_orig:
+                continue
+            n, etiqueta = temporada(c.inicio)
+            carpeta = args.originales / f"Temporada {n} ({etiqueta})"
+            carpeta.mkdir(parents=True, exist_ok=True)
+            nombre = re.sub(r'[\\/:*?"<>|]', "", c.titulo)[:80].strip()
+            (carpeta / f"{c.inicio:%Y-%m-%d} - {nombre}.{c.ext_orig}").write_bytes(c.datos_orig)
+
+    for c in sorted(unicos, key=lambda c: c.inicio):
+        n, _ = temporada(c.inicio)
+        print(f"T{n} {c.inicio:%Y-%m-%d} {'(próximo) ' if c.proximo else ''}{c.titulo[:60]} -> {c.fichero or 'SIN CARTEL'}")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Exception as exc:
+        print(f"Error: {exc}. No se ha cambiado nada.", file=sys.stderr)
+        sys.exit(1)

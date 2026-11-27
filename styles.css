@@ -399,6 +399,13 @@ section[id] { scroll-margin-top: 12px; }
   border-color: var(--yellow);
   box-shadow: 0 8px 24px rgba(255, 214, 10, .25);
 }
+/* La tarjeta Charlas lleva a la página de carteles: toda la tarjeta es clicable */
+.pillar { position: relative; }
+.pillar__link { color: inherit; text-decoration: none; }
+.pillar__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.pillar:has(.pillar__link) { cursor: pointer; }
+.pillar__link:focus-visible { outline: none; }
+.pillar:has(.pillar__link:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
 .pillar__head {
   display: flex;
   align-items: center;
@@ -816,6 +823,148 @@ section[id] { scroll-margin-top: 12px; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ───────── PÁGINA DE CARTELES (carteles.html) ───────── */
+.archive__top {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px var(--gutter);
+  background: var(--blue);
+  border-bottom: 4px solid #fff;
+  box-shadow: 0 6px 18px rgba(10, 102, 255, .2);
+}
+.archive__home {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+}
+.archive__home { padding: 6px 0; font-size: 16px; }
+.archive__home:hover { text-decoration: underline; }
+.archive__nav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.archive__nav::-webkit-scrollbar { display: none; }
+.archive__nav a {
+  flex: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .16);
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  text-decoration: none;
+}
+.archive__nav a:hover, .archive__nav a:focus-visible { background: var(--yellow); color: var(--ink); outline: none; }
+.archive__intro { padding-bottom: 0; }
+.archive__intro p { margin: -10px 0 0; color: var(--muted); font-size: 17px; }
+.season { scroll-margin-top: 80px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Nube de temáticas */
+.topics-wrap { padding-bottom: 0; }
+.topics-box {
+  padding: 24px clamp(16px, 4vw, 40px) 28px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: calc(var(--radius) + 4px);
+}
+.topics-box .section__title { margin-bottom: 18px; text-align: center; }
+.topics {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px 10px;
+}
+/* Cada temática es una etiqueta de color; el tamaño indica cuánto aparece */
+.topic {
+  display: inline-block;
+  padding: .12em .5em;
+  border-radius: .4em;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  animation: topic-flota 6s ease-in-out infinite;
+  will-change: transform;
+}
+.topic--1 { font-size: 14px; }
+.topic--2 { font-size: 17px; }
+.topic--3 { font-size: 21px; }
+.topic--4 { font-size: 26px; font-weight: 900; }
+.topic--5 { font-size: 33px; font-weight: 900; }
+/* Colores de las etiquetas de los carteles */
+.topic:nth-child(6n+1) { background: var(--tag-charla-bg); color: var(--tag-charla-fg); }
+.topic:nth-child(6n+2) { background: var(--tag-nivel-bg); color: var(--tag-nivel-fg); }
+.topic:nth-child(6n+3) { background: #dbe8ff; color: #0a4fc4; }
+.topic:nth-child(6n+4) { background: var(--tag-ia-bg); color: var(--tag-ia-fg); }
+.topic:nth-child(6n+5) { background: #fff3b0; color: #6b5300; }
+.topic:nth-child(6n+6) { background: var(--tag-taller-bg); color: var(--tag-taller-fg); }
+.topic--5 { background: var(--yellow) !important; color: var(--ink) !important; }
+/* Movimiento leve y desacompasado */
+.topic:nth-child(3n+1) { animation-duration: 5.2s; }
+.topic:nth-child(3n+2) { animation-duration: 6.4s; animation-direction: reverse; }
+.topic:nth-child(3n) { animation-duration: 7.3s; }
+.topic:nth-child(4n+1) { animation-delay: -1.1s; }
+.topic:nth-child(4n+2) { animation-delay: -2.7s; }
+.topic:nth-child(4n+3) { animation-delay: -4.3s; }
+@keyframes topic-flota {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(1px, -3px) rotate(-.6deg); }
+  50% { transform: translate(-1px, 1px) rotate(.4deg); }
+  75% { transform: translate(1px, 3px) rotate(-.3deg); }
+}
+@media (prefers-reduced-motion: reduce) { .topic { animation: none; } }
+.season__title { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 16px; flex-wrap: wrap; }
+.season__years { font-size: .5em; font-weight: 700; color: var(--muted); letter-spacing: 0; white-space: nowrap; }
+.posters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.poster {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.poster:hover, .poster:focus-visible { transform: translateY(-3px); border-color: var(--yellow); box-shadow: 0 12px 28px rgba(18, 21, 28, .12); }
+.poster:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.poster > img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--paper); }
+.poster__vacio { display: grid; place-items: center; aspect-ratio: 16 / 9; background: linear-gradient(160deg, #3d7ee0, #2a62c6); }
+.poster__vacio img { width: 72px; height: 72px; border-radius: 50%; border: 3px solid #fff; }
+.poster__body { display: grid; gap: 4px; padding: 12px 14px 14px; }
+.poster__meta { color: var(--blue); font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+.poster__title { font-weight: 800; font-size: 16px; line-height: 1.3; }
+.poster--proximo { border-color: var(--yellow); }
+@media (max-width: 960px) { .posters { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) {
+  .posters { grid-template-columns: 1fr; gap: 12px; }
+  .archive__intro p { font-size: 15px; }
+  .topics { gap: 6px 6px; }
+  .topics-box { padding: 18px 12px 20px; }
+  .topic--1 { font-size: 12px; }
+  .topic--2 { font-size: 14px; }
+  .topic--3 { font-size: 17px; }
+  .topic--4 { font-size: 21px; }
+  .topic--5 { font-size: 26px; }
 }
 
 /* ───────── MÓVIL COMPACTO: menos espacio vertical ───────── */
