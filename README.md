@@ -62,10 +62,3 @@ python3 scripts/carteles.py --originales ../asc-carteles
 conducta publicado en https://saraos.tech/@asturias-software-crafters/community. Es una página
 estática: si se cambia el código en Saraos, hay que actualizarla a mano. Es una adaptación del
 Berlin Code of Conduct (CC BY-SA 4.0), así que la atribución del final debe mantenerse.
-
-## Seguidores de las redes
-
-En la sección Enlaces se muestra cuánta gente sigue a ASC en Saraos, Telegram y Bluesky.
-`scripts/redes.py` lee esas cifras públicas y las actualiza; lo ejecuta la misma Action semanal.
-X y LinkedIn no publican sus cifras sin iniciar sesión: si se quieren mostrar, hay que añadir el
-contador en `index.html` y poner el número a mano en `MANUALES` dentro del script.

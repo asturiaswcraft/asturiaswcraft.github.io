@@ -389,25 +389,6 @@ section[id] { scroll-margin-top: 12px; }
 .link__text { display: grid; flex: 1; min-width: 0; }
 .link__text strong { font-size: 17px; }
 .link__text small { color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-/* Número de seguidores de cada red (lo actualiza scripts/redes.py) */
-.link__count {
-  flex: none;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--paper);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.link__count b { font-weight: 900; color: var(--blue); }
-.link--primary .link__count { background: rgba(255, 255, 255, .14); color: #fff; }
-.link--primary .link__count b { color: var(--yellow); }
-@media (max-width: 480px) {
-  .link__count { padding: 3px 8px; font-size: 13px; }
-  .link__count::before { content: "👥 "; }
-  .link__count-txt { display: none; }  /* en móvil, solo el número */
-}
 .link__arrow { color: var(--blue); font-weight: 900; font-size: 20px; }
 
 .link--primary { background: var(--blue); border-color: var(--blue); color: #fff; }
@@ -679,8 +660,8 @@ section[id] { scroll-margin-top: 12px; }
 .red {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 14px 20px 14px 14px;
+  gap: 12px;
+  padding: 8px 16px 8px 8px;
   background: var(--card);
   border: 2px solid var(--line);
   border-radius: var(--radius);
@@ -690,16 +671,16 @@ section[id] { scroll-margin-top: 12px; }
 }
 .red:hover, .red:focus-visible { border-color: var(--yellow); box-shadow: 0 8px 24px rgba(255, 214, 10, .25); transform: translateY(-2px); }
 .red:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-.red__logo { width: 60px; height: 60px; border-radius: 12px; flex: none; }
+.red__logo { width: 40px; height: 40px; border-radius: 8px; flex: none; }
 .red__texto { display: grid; gap: 2px; flex: 1; min-width: 0; }
-.red__texto strong { font-size: 18px; font-weight: 900; }
-.red__texto small { color: var(--muted); font-size: 15px; }
-.red__flecha { color: var(--blue); font-weight: 900; font-size: 20px; }
+.red__texto strong { font-size: 15px; font-weight: 900; }
+.red__texto small { color: var(--muted); font-size: 13px; }
+.red__flecha { color: var(--blue); font-weight: 900; font-size: 16px; }
 @media (max-width: 480px) {
-  .red { gap: 12px; padding: 12px 14px 12px 12px; }
-  .red__logo { width: 48px; height: 48px; }
-  .red__texto strong { font-size: 16px; }
-  .red__texto small { font-size: 13px; }
+  .red { gap: 10px; padding: 7px 12px 7px 7px; }
+  .red__logo { width: 36px; height: 36px; }
+  .red__texto strong { font-size: 14px; }
+  .red__texto small { font-size: 12px; }
 }
 @media (max-width: 640px) {
   .confs { grid-template-columns: 1fr; gap: 12px; }
