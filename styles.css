@@ -1188,3 +1188,59 @@ section[id] { scroll-margin-top: 12px; }
   .past-partner img[src*="oviedo"], .past-partner img[src*="talud"] { height: 34px; }
   .past-partner img[src*="gijon-ateneo"] { height: 30px; }
 }
+
+/* Página del código de conducta */
+.coc { max-width: 820px; margin: 0 auto; position: relative; }
+/* Logo grande y tenue junto al título */
+.coc__logo {
+  position: absolute;
+  top: 24px;
+  right: 0;
+  width: 190px;
+  height: auto;
+  border-radius: 50%;
+  opacity: .35;
+  transform: rotate(10deg);
+  pointer-events: none;
+}
+.coc .section__title, .coc__intro { position: relative; z-index: 1; }
+.coc .section__title, .coc .coc__intro { margin-right: 210px; }
+.coc__intro { font-size: 19px; color: var(--muted); margin: 0 0 28px; }
+.coc__texto {
+  padding: 28px 32px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+}
+.coc__texto h2 {
+  margin: 30px 0 10px;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--blue);
+}
+.coc__texto h2:first-child { margin-top: 0; }
+.coc__texto p, .coc__texto li { font-size: 17px; line-height: 1.6; }
+.coc__texto p { margin: 0 0 12px; }
+.coc__texto ul { margin: 0 0 12px; padding-left: 1.2em; }
+.coc__texto li { margin-bottom: 6px; }
+.coc__texto li::marker { color: var(--blue); }
+.coc__licencia { margin: 4px 0 0; }
+.coc__licencia img { display: block; width: 88px; height: 31px; }
+.coc a { color: var(--blue); font-weight: 800; }
+.coc__contacto {
+  margin: 24px 0 0;
+  padding: 18px 22px;
+  background: var(--yellow);
+  border-radius: var(--radius);
+  font-weight: 700;
+}
+.coc__contacto a { color: var(--ink); }
+@media (max-width: 560px) {
+  .coc__intro { font-size: 16px; margin-bottom: 18px; }
+  .coc__logo { width: 92px; top: 14px; right: 8px; }
+  .coc .coc__intro { margin-right: 0; }
+  .coc .section__title { margin-right: 104px; }
+  .coc__texto { padding: 18px 16px; }
+  .coc__texto h2 { font-size: 19px; margin-top: 22px; }
+  .coc__texto p, .coc__texto li { font-size: 15px; }
+}
