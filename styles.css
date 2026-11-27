@@ -1096,6 +1096,8 @@ section[id] { scroll-margin-top: 12px; }
   font-size: 17px;
 }
 .thanks__logos { flex-wrap: wrap; justify-content: center; gap: 8px 36px; }
+/* En el catálogo los logos van siempre en color */
+.thanks__logos .past-partner img { filter: none; opacity: 1; }
 .past-partner img[src*="oviedo"], .past-partner img[src*="talud"] { height: 44px; }
 .past-partner img[src*="gijon-ateneo"] { height: 40px; }
 @media (max-width: 480px) {
