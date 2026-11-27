@@ -389,6 +389,25 @@ section[id] { scroll-margin-top: 12px; }
 .link__text { display: grid; flex: 1; min-width: 0; }
 .link__text strong { font-size: 17px; }
 .link__text small { color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Número de seguidores de cada red (lo actualiza scripts/redes.py) */
+.link__count {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.link__count b { font-weight: 900; color: var(--blue); }
+.link--primary .link__count { background: rgba(255, 255, 255, .14); color: #fff; }
+.link--primary .link__count b { color: var(--yellow); }
+@media (max-width: 480px) {
+  .link__count { padding: 3px 8px; font-size: 13px; }
+  .link__count::before { content: "👥 "; }
+  .link__count-txt { display: none; }  /* en móvil, solo el número */
+}
 .link__arrow { color: var(--blue); font-weight: 900; font-size: 20px; }
 
 .link--primary { background: var(--blue); border-color: var(--blue); color: #fff; }

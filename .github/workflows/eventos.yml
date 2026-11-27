@@ -37,6 +37,11 @@ jobs:
         continue-on-error: true
         run: python scripts/carteles.py
 
+      - name: Actualizar seguidores de las redes
+        # Si una red no responde, se mantiene la cifra anterior
+        continue-on-error: true
+        run: python scripts/redes.py
+
       - name: Commit y push si hay cambios
         id: commit
         run: |
