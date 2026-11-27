@@ -669,6 +669,7 @@ section[id] { scroll-margin-top: 12px; }
 /* Ajustes ópticos para que todos pesen parecido */
 .past-partner img[src*="github"] { height: 28px; }
 .past-partner img[src*="ryanair"] { height: 22px; }
+.past-partner img[src*="spaces"] { height: 22px; }
 .past-partner img[src*="cleo"] { height: 30px; }
 .past-partner img[src*="asturias-power"] { height: 32px; }
 .past-partner img[src*="camaleon"], .past-partner img[src*="luce"], .past-partner img[src*="talent"] { height: 42px; }
@@ -686,6 +687,7 @@ section[id] { scroll-margin-top: 12px; }
   .past-partner img { height: 28px; }
   .past-partner img[src*="github"] { height: 22px; }
   .past-partner img[src*="ryanair"] { height: 17px; }
+  .past-partner img[src*="spaces"] { height: 17px; }
   .past-partner img[src*="cleo"] { height: 24px; }
   .past-partner img[src*="asturias-power"] { height: 26px; }
   .past-partner img[src*="camaleon"], .past-partner img[src*="luce"], .past-partner img[src*="talent"] { height: 34px; }
@@ -869,12 +871,29 @@ section[id] { scroll-margin-top: 12px; }
 /* Nube de temáticas */
 .topics-wrap { padding-bottom: 0; }
 .topics-box {
-  padding: 24px clamp(16px, 4vw, 40px) 28px;
+  padding: clamp(18px, 3vw, 28px) clamp(16px, 4vw, 40px) clamp(24px, 4vw, 36px);
   background: var(--card);
   border: 2px solid var(--line);
   border-radius: calc(var(--radius) + 4px);
 }
-.topics-box .section__title { margin-bottom: 18px; text-align: center; }
+.topics-box { position: relative; overflow: hidden; }
+/* "¿De qué hablamos?" grande y tenue, de fondo detrás de las etiquetas */
+.topics-box__title {
+  position: relative;
+  z-index: 0;
+  margin: 0 0 .12em;           /* separación con las etiquetas */
+  text-align: center;
+  font-size: clamp(44px, 7vw, 96px);
+  white-space: nowrap;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.03em;
+  color: var(--blue);
+  opacity: .14;
+  pointer-events: none;
+  user-select: none;
+}
+.topics { position: relative; z-index: 1; }
 .topics {
   list-style: none;
   margin: 0;
@@ -900,15 +919,16 @@ section[id] { scroll-margin-top: 12px; }
 .topic--2 { font-size: 17px; }
 .topic--3 { font-size: 21px; }
 .topic--4 { font-size: 26px; font-weight: 900; }
-.topic--5 { font-size: 33px; font-weight: 900; }
-/* Colores de las etiquetas de los carteles */
-.topic:nth-child(6n+1) { background: var(--tag-charla-bg); color: var(--tag-charla-fg); }
-.topic:nth-child(6n+2) { background: var(--tag-nivel-bg); color: var(--tag-nivel-fg); }
-.topic:nth-child(6n+3) { background: #dbe8ff; color: #0a4fc4; }
-.topic:nth-child(6n+4) { background: var(--tag-ia-bg); color: var(--tag-ia-fg); }
-.topic:nth-child(6n+5) { background: #fff3b0; color: #6b5300; }
-.topic:nth-child(6n+6) { background: var(--tag-taller-bg); color: var(--tag-taller-fg); }
-.topic--5 { background: var(--yellow) !important; color: var(--ink) !important; }
+.topic--5 { font-size: 28px; font-weight: 900; }
+/* Un color por grupo de temática (ver scripts/temas.py) */
+.topic--ia       { background: #fff1b8; color: #8a5a00; }
+.topic--infra    { background: #d6e6ff; color: #0a4fc4; }
+.topic--codigo   { background: #ece0ff; color: #5b2bb5; }
+.topic--proceso  { background: #d4f4ef; color: #0b7a68; }
+.topic--negocio  { background: #ffe3cc; color: #a34700; }
+.topic--personas { background: #ffdcec; color: #b01f63; }
+.topic--formatos { background: #dcf5c4; color: #2f6b00; }
+.topic--hacer    { background: #ffd9d6; color: #b3261e; }
 /* Movimiento leve y desacompasado */
 .topic:nth-child(3n+1) { animation-duration: 5.2s; }
 .topic:nth-child(3n+2) { animation-duration: 6.4s; animation-direction: reverse; }
@@ -954,17 +974,44 @@ section[id] { scroll-margin-top: 12px; }
 .poster__meta { color: var(--blue); font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
 .poster__title { font-weight: 800; font-size: 16px; line-height: 1.3; }
 .poster--proximo { border-color: var(--yellow); }
+/* Banda horizontal "Próximo evento" entre el cartel y el texto */
+.poster__band {
+  display: block;
+  padding: 5px 10px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  text-align: center;
+}
 @media (max-width: 960px) { .posters { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) {
-  .posters { grid-template-columns: 1fr; gap: 12px; }
+  .posters { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .poster { border-radius: 10px; }
+  .poster__body { padding: 6px 8px 8px; gap: 2px; }
+  .poster__meta { font-size: 9px; letter-spacing: .01em; }
+  .poster__title {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .poster__vacio img { width: 44px; height: 44px; }
+  .poster__band { padding: 3px 6px; font-size: 9px; }
   .archive__intro p { font-size: 15px; }
   .topics { gap: 6px 6px; }
-  .topics-box { padding: 18px 12px 20px; }
-  .topic--1 { font-size: 12px; }
-  .topic--2 { font-size: 14px; }
-  .topic--3 { font-size: 17px; }
-  .topic--4 { font-size: 21px; }
-  .topic--5 { font-size: 26px; }
+  .topics-box__title { font-size: 31px; margin-bottom: .2em; }
+  .topics-box { padding: 16px 12px 20px; }
+  .topic--1 { font-size: 10px; }
+  .topic--2 { font-size: 12px; }
+  .topic--3 { font-size: 14px; }
+  .topic--4 { font-size: 17px; }
+  .topic--5 { font-size: 18px; }
 }
 
 /* ───────── MÓVIL COMPACTO: menos espacio vertical ───────── */
@@ -1030,3 +1077,30 @@ section[id] { scroll-margin-top: 12px; }
   .footer__logo { height: 46px; }
 }
 
+
+/* Cierre de la página de carteles: agradecimiento + logos */
+.thanks { text-align: center; }
+.thanks__title {
+  margin: 0 0 .2em;
+  font-size: clamp(36px, 7vw, 80px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.thanks__text {
+  max-width: 560px;
+  margin: 0 auto 28px;
+  color: var(--muted);
+  font-size: 17px;
+}
+.thanks__logos { flex-wrap: wrap; justify-content: center; gap: 8px 36px; }
+.past-partner img[src*="oviedo"], .past-partner img[src*="talud"] { height: 44px; }
+.past-partner img[src*="gijon-ateneo"] { height: 40px; }
+@media (max-width: 480px) {
+  .thanks__text { font-size: 15px; margin-bottom: 18px; }
+  .thanks__logos { gap: 4px 18px; }
+  .past-partner img[src*="oviedo"], .past-partner img[src*="talud"] { height: 34px; }
+  .past-partner img[src*="gijon-ateneo"] { height: 30px; }
+}

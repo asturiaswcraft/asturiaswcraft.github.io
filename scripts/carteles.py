@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Genera carteles.html: todos los carteles de los eventos de Saraos, por temporadas.
+"""Genera catalog.html: todos los carteles de los eventos de Saraos, por temporadas.
 
 - Lee los eventos pasados con la API pública de Saraos y los próximos desde la
   página de la comunidad.
 - El cartel es la imagen destacada del evento o, si no tiene, la primera imagen
   de su descripción (imgur, adjuntos de GitHub...).
-- Guarda copias ligeras en assets/carteles/ y reescribe carteles.html.
+- Guarda copias ligeras en assets/carteles/ y reescribe catalog.html.
 - Con --originales CARPETA guarda además los carteles a tamaño original,
   ordenados por temporada (para archivarlos fuera del repositorio).
 
@@ -29,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from actualizar_eventos import (  # noqa: E402
     BASE, COMUNIDAD, MADRID, MESES_CORTOS, ciudad_de, descargar, leer_evento, texto,
 )
-from temas import puntuar  # noqa: E402
+from temas import GRUPO, puntuar  # noqa: E402
 
 COMUNIDAD_ID = "e8c89547-f3d3-4e86-abe3-24da616e1f50"
 API = f"{BASE}/api/communities/{COMUNIDAD_ID}/events"
@@ -37,7 +37,7 @@ ANCHO_WEB = 1000
 PRIMERA_TEMPORADA = 2023  # la temporada 1 empezó en 2023-24
 
 RAIZ = Path(__file__).resolve().parent.parent
-PAGINA = RAIZ / "carteles.html"
+PAGINA = RAIZ / "catalog.html"
 DIR_WEB = RAIZ / "assets" / "carteles"
 
 
@@ -49,6 +49,7 @@ class Cartel:
     ciudad: str
     imagen: str
     proximo: bool = False
+    fin: datetime | None = None
     descripcion: str = ""
     fichero: str = ""
     datos_web: bytes = b""
@@ -120,7 +121,8 @@ def eventos_proximos() -> list[Cartel]:
             print(f"Aviso: se omite {r}: {exc}", file=sys.stderr)
             continue
         if ev.inicio and (ev.fin or ev.inicio) > ahora:
-            out.append(Cartel(ev.url, ev.titulo, ev.inicio, ev.ciudad, ev.cartel_url, proximo=True))
+            out.append(Cartel(ev.url, ev.titulo, ev.inicio, ev.ciudad, ev.cartel_url, proximo=True,
+                              fin=ev.fin or ev.inicio))
     return out
 
 
@@ -148,15 +150,18 @@ def preparar_imagen(c: Cartel) -> None:
 def tarjeta(c: Cartel) -> str:
     e = html.escape
     fecha = f"{c.inicio.day} {MESES_CORTOS[c.inicio.month - 1]} {c.inicio.year}"
-    meta = ("Próximo · " if c.proximo else "") + f"{fecha} · 📍 {c.ciudad}"
+    meta = f"{fecha} · 📍 {c.ciudad}"
     if c.fichero:
         imagen = f'<img src="assets/carteles/{e(c.fichero)}" alt="Cartel: {e(c.titulo)}" loading="lazy" width="1000" height="563">'
     else:
         imagen = '<span class="poster__vacio"><img src="assets/logo.png" alt="" width="96" height="96"></span>'
     return (
-        f'          <li><a class="poster{" poster--proximo" if c.proximo else ""}" href="{e(c.url_evento)}" target="_blank" rel="noopener">\n'
+        f'          <li><a class="poster{" poster--proximo" if c.proximo else ""}"'
+        + (f' data-fin="{c.fin.isoformat()}"' if c.proximo and c.fin else '')
+        + f' href="{e(c.url_evento)}" target="_blank" rel="noopener">\n'
         f'            {imagen}\n'
-        f'            <span class="poster__body"><span class="poster__meta">{e(meta)}</span>'
+        + ('            <span class="poster__band">Próximo evento</span>\n' if c.proximo else '')
+        + f'            <span class="poster__body"><span class="poster__meta">{e(meta)}</span>'
         f'<span class="poster__title">{e(c.titulo)}</span></span>\n'
         f'          </a></li>\n'
     )
@@ -171,13 +176,33 @@ def nube(carteles: list[Cartel]) -> str:
     # orden alfabético: así los tamaños quedan mezclados, como una nube
     for i, (tema, puntos) in enumerate(sorted(temas, key=lambda kv: kv[0].lower())):
         nivel = 1 + round(4 * (puntos - 1) / max(1, maximo - 1))  # 1..5
-        palabras += f'<li class="topic topic--{nivel}">{html.escape(tema)}</li>'
+        palabras += f'<li class="topic topic--{nivel} topic--{GRUPO.get(tema, "formatos")}">{html.escape(tema)}</li>'
     return (
         '    <section class="section topics-wrap" aria-labelledby="temas-titulo">\n'
         '      <div class="topics-box">\n'
-        '        <h2 class="section__title" id="temas-titulo"><span class="brace">{</span>¿De qué hablamos?<span class="brace">}</span></h2>\n'
+        '        <h2 class="topics-box__title" id="temas-titulo">¿De qué hablamos?</h2>\n'
         f'        <ul class="topics">{palabras}</ul>\n'
         '      </div>\n'
+        '    </section>\n\n'
+    )
+
+
+def gracias() -> str:
+    """Cierre de la página con los logos de colaboradores, copiados de la portada
+    (sección "Colaboran") para no mantenerlos en dos sitios."""
+    portada = (RAIZ / "index.html").read_text(encoding="utf-8")
+    bloque = portada[portada.index('id="colaboran"'):]
+    bloque = bloque[:bloque.index("</section>")]
+    actuales = re.findall(r'<div class="partner">(<img[^>]+>)</div>', bloque)
+    pasados = re.findall(r'<li>(<a class="past-partner".*?</a>)</li>', bloque)
+    logos = [f'<span class="past-partner">{img}</span>' for img in actuales] + pasados
+    items = "".join(f"\n        <li>{l}</li>" for l in logos)
+    return (
+        '    <section class="section thanks" aria-labelledby="gracias-titulo">\n'
+        '      <h2 class="thanks__title" id="gracias-titulo">¡Gracias a todos!</h2>\n'
+        '      <p class="thanks__text">A quienes venís, a quienes os animáis a contar algo y a quienes '
+        'nos abrís las puertas. Sin vosotros no habría comunidad.</p>\n'
+        f'      <ul class="past-partners thanks__logos">{items}\n      </ul>\n'
         '    </section>\n\n'
     )
 
@@ -205,9 +230,9 @@ def pagina(carteles: list[Cartel], css_v: str) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Carteles · ASC</title>
+  <title>Catalog · ASC</title>
   <meta name="description" content="Todos los carteles de los eventos de Asturias Software Crafters, temporada a temporada.">
-  <link rel="canonical" href="https://asturiascrafters.com/carteles.html">
+  <link rel="canonical" href="https://asturiascrafters.com/catalog.html">
   <link rel="icon" href="assets/logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -224,12 +249,25 @@ def pagina(carteles: list[Cartel], css_v: str) -> str:
   <main>
     <h1 class="visually-hidden">Carteles de Asturias Software Crafters</h1>
 
-{nube(carteles)}{secciones}  </main>
+{nube(carteles)}{secciones}{gracias()}  </main>
 
   <footer class="footer">
     <img src="assets/logo-horizontal.png" alt="Asturias Software Crafters" class="footer__logo" width="730" height="245">
     <p>{{ASC}} © {datetime.now(MADRID).year}</p>
   </footer>
+  <script>
+    // Cuando el evento termina, el cartel deja de anunciarse como "Próximo evento"
+    // aunque la Action semanal todavía no haya regenerado la página.
+    document.querySelectorAll('.poster--proximo[data-fin]').forEach((cartel) => {{
+      const quitar = () => {{
+        cartel.classList.remove('poster--proximo');
+        cartel.querySelector('.poster__band')?.remove();
+      }};
+      const queda = Date.parse(cartel.dataset.fin) - Date.now();
+      if (!(queda > 0)) quitar();
+      else if (queda < 2 ** 31 - 1) setTimeout(quitar, queda);
+    }});
+  </script>
 </body>
 </html>
 '''

@@ -46,7 +46,7 @@ descarguen el nuevo y no mezclen HTML nuevo con CSS antiguo.
 
 ## Página de carteles
 
-`carteles.html` reúne todos los carteles por temporadas (de septiembre a junio). La genera
+`catalog.html` reúne todos los carteles por temporadas (de septiembre a junio). La genera
 `scripts/carteles.py` con la API pública de Saraos y la actualiza la misma Action semanal.
 Las copias para la web van en `assets/carteles/`. La nube de temáticas de arriba se calcula con
 la lista de `scripts/temas.py`: para añadir un tema basta con añadir una línea con su nombre y su patrón. Para guardar además los originales a tamaño
