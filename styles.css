@@ -1235,9 +1235,11 @@ section[id] { scroll-margin-top: 12px; }
   font-weight: 700;
 }
 .coc__contacto a { color: var(--ink); }
+.coc__contacto { text-align: justify; }
+.coc__contacto a { white-space: nowrap; }  /* el correo nunca se parte */
 @media (max-width: 560px) {
   .coc__intro { font-size: 16px; margin-bottom: 18px; }
-  .coc__logo { width: 92px; top: 14px; right: 8px; }
+  .coc__logo { width: 92px; top: 0; right: 8px; }
   .coc .coc__intro { margin-right: 0; }
   .coc .section__title { margin-right: 104px; }
   .coc__texto { padding: 18px 16px; }
