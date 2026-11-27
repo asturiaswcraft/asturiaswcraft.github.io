@@ -1123,7 +1123,18 @@ section[id] { scroll-margin-top: 12px; }
 
 
 /* Cierre de la página de carteles: agradecimiento + logos */
-.thanks { text-align: center; }
+.thanks { text-align: center; position: relative; isolation: isolate; overflow-x: clip; }
+/* Franja azul tenue, algo girada, que ocupa toda la sección */
+.thanks::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 12px -5%;
+  background: var(--blue);
+  transform: rotate(-2deg);
+  opacity: .1;
+  pointer-events: none;
+}
 .thanks__title {
   margin: 0 0 .2em;
   font-size: clamp(36px, 7vw, 80px);
