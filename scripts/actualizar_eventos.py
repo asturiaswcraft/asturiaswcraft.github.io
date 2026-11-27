@@ -243,7 +243,7 @@ def seccion_proximo(ev: Evento) -> str:
         f'          <p class="next-event__info"><span aria-hidden="true">📆</span><span>{e(cuando)}</span></p>\n'
         f'          <p class="next-event__info"><span aria-hidden="true">📍</span><span>{e(ev.lugar or ev.ciudad)}'
         + (f'<small>{e(ev.direccion)}</small>' if ev.direccion else '') + '</span></p>\n'
-        f'          <a class="button" href="{e(ev.url)}" target="_blank" rel="noopener">Apúntate en Saraos</a>\n'
+        f'          <a class="button" href="{e(ev.url)}" target="_blank" rel="noopener">Apúntate en <span class="saraos-logo"><span aria-hidden="true">💃</span>saraos.tech</span></a>\n'
         f'        </div>\n'
         f'      </article>\n'
         f'    </section>\n'

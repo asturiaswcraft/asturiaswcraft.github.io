@@ -479,6 +479,17 @@ section[id] { scroll-margin-top: 12px; }
   transition: transform .15s ease;
 }
 .button:hover, .button:focus-visible { transform: translateY(-2px); }
+/* Logotipo de Saraos (💃 saraos.tech) dentro del botón de apuntarse */
+.saraos-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: .25em;
+  margin-left: .2em;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+.saraos-logo > span { font-size: 1.15em; line-height: 1; }
 
 /* Próximo evento */
 .next-event {
@@ -986,6 +997,36 @@ section[id] { scroll-margin-top: 12px; }
   letter-spacing: .08em;
   text-align: center;
 }
+/* Pegatina "ASC · Community event": eventos propios destacados (lista ASC_EVENT en
+   scripts/carteles.py). Ocupa 0 de alto para no mover el texto; queda a caballo entre
+   el cartel y la parte blanca, a la derecha. */
+.poster__sello {
+  position: relative;
+  z-index: 1;
+  height: 0;
+}
+.pegatina {
+  position: absolute;
+  right: 16px;
+  top: -24px;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 6px 12px 7px;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 3px solid #fff;                 /* borde blanco de pegatina troquelada */
+  border-radius: 8px;
+  box-shadow: 0 1px 0 rgba(18, 21, 28, .08), 0 6px 14px rgba(18, 21, 28, .28);
+  transform: rotate(-6deg);
+  transition: transform .2s ease;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.pegatina strong { font-size: 22px; font-weight: 900; letter-spacing: .02em; }
+.pegatina small { font-size: 9px; font-weight: 900; letter-spacing: .1em; }
+.poster:hover .pegatina { transform: rotate(-2deg) scale(1.05); }
 @media (max-width: 960px) { .posters { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) {
   .posters { grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -1003,6 +1044,9 @@ section[id] { scroll-margin-top: 12px; }
   }
   .poster__vacio img { width: 44px; height: 44px; }
   .poster__band { padding: 3px 6px; font-size: 9px; }
+  .pegatina { right: 6px; top: -30px; padding: 3px 6px 4px; border-width: 2px; border-radius: 6px; }
+  .pegatina strong { font-size: 14px; }
+  .pegatina small { font-size: 6px; letter-spacing: .06em; }
   .archive__intro p { font-size: 15px; }
   .topics { gap: 6px 6px; }
   .topics-box__title { font-size: 31px; margin-bottom: .2em; }

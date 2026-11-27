@@ -40,6 +40,26 @@ RAIZ = Path(__file__).resolve().parent.parent
 PAGINA = RAIZ / "catalog.html"
 DIR_WEB = RAIZ / "assets" / "carteles"
 
+# Eventos sin ponente (formatos de comunidad) que llevan la pegatina "ASC · Community event"
+# en el catálogo. Se identifican por el final de su enlace en Saraos (…/events/<código>).
+# Para añadir uno, pega aquí su código.
+ASC_EVENT: set[str] = {
+    "usn6naix9tmye8oro0o9z",  # Dev Days Oviedo + Fishbowl (16 oct 2026)
+    "5r3klwcx8cnkp7hzycodk",  # Lean Coffee (27 mar 2026)
+    "ykgfjy3jkq2zw6lsovwb6",  # Lightning talks (19 dic 2025)
+    "ah4jc32ixadc8v9feu1l1",  # OpenSpace con Luce Gijón (17 oct 2025)
+    "ueoc7sfta08uzbptte89n",  # Retrohoot (20 jun 2025)
+    "0a758plphk7sbh5um3nrl",  # Speed networking (20 dic 2024)
+    "soekn3zcypk2wxe2nse0m",  # Mayo, Meet & Tech (24 may 2024)
+    "72j2e4l1gxmo55slrgtx6",  # Construyendo una comunidad (12 abr 2024)
+}
+
+# Encuadre de los carteles que no son 16:9 y se recortan en la tarjeta (object-position).
+# Por defecto se centran; "50% 100%" enseña la parte de abajo, "50% 0%" la de arriba.
+ENCUADRE: dict[str, str] = {
+    "ah4jc32ixadc8v9feu1l1": "50% 100%",  # OpenSpace con Luce Gijón: logos de participantes abajo
+}
+
 
 @dataclass
 class Cartel:
@@ -147,12 +167,23 @@ def preparar_imagen(c: Cartel) -> None:
         c.datos_web = datos
 
 
+def sello(codigo: str) -> str:
+    """Pegatina rectangular "ASC · Community event" a caballo entre el cartel y el texto."""
+    return (
+        '            <span class="poster__sello"><span class="pegatina">'
+        '<strong><span class="pegatina__llave">{</span>ASC<span class="pegatina__llave">}</span></strong>'
+        '<small>Community event</small></span></span>\n'
+    )
+
+
 def tarjeta(c: Cartel) -> str:
     e = html.escape
     fecha = f"{c.inicio.day} {MESES_CORTOS[c.inicio.month - 1]} {c.inicio.year}"
     meta = f"{fecha} · 📍 {c.ciudad}"
     if c.fichero:
-        imagen = f'<img src="assets/carteles/{e(c.fichero)}" alt="Cartel: {e(c.titulo)}" loading="lazy" width="1000" height="563">'
+        encuadre = ENCUADRE.get(c.url_evento.rsplit("/", 1)[-1])
+        estilo = f' style="object-position: {e(encuadre)}"' if encuadre else ""
+        imagen = f'<img src="assets/carteles/{e(c.fichero)}" alt="Cartel: {e(c.titulo)}" loading="lazy" width="1000" height="563"{estilo}>'
     else:
         imagen = '<span class="poster__vacio"><img src="assets/logo.png" alt="" width="96" height="96"></span>'
     return (
@@ -160,7 +191,8 @@ def tarjeta(c: Cartel) -> str:
         + (f' data-fin="{c.fin.isoformat()}"' if c.proximo and c.fin else '')
         + f' href="{e(c.url_evento)}" target="_blank" rel="noopener">\n'
         f'            {imagen}\n'
-        + ('            <span class="poster__band">Próximo evento</span>\n' if c.proximo else '')
+        + ('            <span class="poster__band poster__band--proximo">Próximo evento</span>\n' if c.proximo else '')
+        + (sello(c.url_evento.rsplit("/", 1)[-1]) if c.url_evento.rsplit("/", 1)[-1] in ASC_EVENT else '')
         + f'            <span class="poster__body"><span class="poster__meta">{e(meta)}</span>'
         f'<span class="poster__title">{e(c.titulo)}</span></span>\n'
         f'          </a></li>\n'
@@ -261,7 +293,7 @@ def pagina(carteles: list[Cartel], css_v: str) -> str:
     document.querySelectorAll('.poster--proximo[data-fin]').forEach((cartel) => {{
       const quitar = () => {{
         cartel.classList.remove('poster--proximo');
-        cartel.querySelector('.poster__band')?.remove();
+        cartel.querySelector('.poster__band--proximo')?.remove();
       }};
       const queda = Date.parse(cartel.dataset.fin) - Date.now();
       if (!(queda > 0)) quitar();
