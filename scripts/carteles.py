@@ -283,6 +283,8 @@ def pagina(carteles: list[Cartel], css_v: str) -> str:
 
 {nube(carteles)}{secciones}{gracias()}  </main>
 
+  <a class="fab-idea" href="https://go.asturiascrafters.com/c4t" target="_blank" rel="noopener"><span aria-hidden="true">💡</span>Proponer idea</a>
+
   <footer class="footer">
     <img src="assets/logo-horizontal.png" alt="Asturias Software Crafters" class="footer__logo" width="730" height="245">
     <p>{{ASC}} © {datetime.now(MADRID).year}</p>

@@ -80,6 +80,32 @@ a { color: inherit; }
 
 /* ───────── MENÚ MÓVIL ───────── */
 .mnav { display: none; }
+/* Botón flotante "Proponer idea" del catálogo (solo móvil) */
+.fab-idea { display: none; }
+@media (max-width: 640px) {
+  .fab-idea {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 950;
+    padding: 12px 18px;
+    border: 3px solid #fff;
+    border-radius: 999px;
+    background: var(--yellow);
+    color: var(--ink);
+    font-weight: 900;
+    font-size: 15px;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(18, 21, 28, .25);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .fab-idea:active { transform: scale(.96); }
+  .fab-idea:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .archive .footer { padding-bottom: 84px; }  /* que el botón no tape el pie */
+}
 @media (max-width: 640px) {
   .mnav {
     display: block;
@@ -1064,6 +1090,7 @@ section[id] { scroll-margin-top: 12px; }
   .hero { padding-bottom: 28px; }
   .hero__top { padding-top: 14px; padding-bottom: 18px; }
   .badge { width: 72px; }
+  .badge__season { width: 42%; top: -8%; right: -12%; font-size: 17px; border-width: 2px; }
   .wordmark { width: 96px; }
   .band { padding-top: 20px; padding-bottom: 20px; }
   .band__title { font-size: 34px; }
