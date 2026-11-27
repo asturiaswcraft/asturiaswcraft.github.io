@@ -817,3 +817,67 @@ section[id] { scroll-margin-top: 12px; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ───────── MÓVIL COMPACTO: menos espacio vertical ───────── */
+@media (max-width: 640px) {
+  /* Portada */
+  .hero { padding-bottom: 28px; }
+  .hero__top { padding-top: 14px; padding-bottom: 18px; }
+  .badge { width: 72px; }
+  .wordmark { width: 96px; }
+  .band { padding-top: 20px; padding-bottom: 20px; }
+  .band__title { font-size: 34px; }
+  .band__subtitle { margin: 8px 0 0; font-size: 16px; }
+  .facts { margin-top: 18px; gap: 8px; font-size: 16px; }
+
+  /* Secciones */
+  .section { padding-top: 40px; padding-bottom: 40px; }
+  .section__title { font-size: 24px; margin-bottom: 16px; }
+  .section__note { margin: -8px 0 16px; font-size: 14px; }
+
+  /* Qué hacemos */
+  .pillars { gap: 10px; }
+  .pillar { padding: 14px 16px; }
+  .pillar h3 { font-size: 18px; }
+  .pillar p { font-size: 14px; line-height: 1.45; }
+  .pillar__head { margin-bottom: 4px; }
+
+  /* Enlaces */
+  .links { gap: 8px; }
+  .link { padding: 10px 12px; gap: 12px; }
+  .link__emoji { width: 36px; height: 36px; font-size: 18px; }
+  .link__text strong { font-size: 15px; }
+  .link__text small { font-size: 13px; }
+
+  /* Eventos */
+  .events { gap: 12px; }
+  .event__body { padding: 10px 12px 12px; }
+  .event__meta { font-size: 12px; }
+  .event h3 { font-size: 16px; }
+  .more { margin-top: 12px; }
+
+  /* Equipo */
+  .people--paused { margin-top: 18px; }
+
+  /* Colaboran: dos por fila */
+  .partners { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .partner { min-height: 84px; padding: 10px 12px; }
+  .partner img { max-height: 54px; max-width: 100%; height: auto; }
+  .partner--cta strong { font-size: 15px; }
+  .partner__plus { width: 30px; height: 30px; font-size: 20px; margin-bottom: 4px; }
+  .past-partners__title { margin: 24px 0 8px; font-size: 13px; }
+
+  /* Conferencias */
+  .confs { gap: 8px; }
+  .conf { height: 72px; padding: 12px 20px; }
+  .conf img { height: 30px; }
+  .conf img[src*="t3chfest"] { height: 24px; }
+
+  /* Llamada final y pie */
+  .cta { padding-top: 40px; padding-bottom: 40px; }
+  .cta h2 { font-size: 24px; }
+  .cta p { font-size: 15px; margin-bottom: 18px; }
+  .footer { padding: 24px 16px 84px; } /* hueco para el botón del menú */
+  .footer__logo { height: 46px; }
+}
+
