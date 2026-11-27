@@ -675,6 +675,32 @@ section[id] { scroll-margin-top: 12px; }
 .conf img[src*="t3chfest"] { height: 34px; }
 .conf:hover, .conf:focus-visible { border-color: var(--yellow); box-shadow: 0 8px 24px rgba(255, 214, 10, .25); transform: translateY(-2px); }
 .conf:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+/* "Formamos parte de": Community Builders */
+.red {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px 14px 14px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.red:hover, .red:focus-visible { border-color: var(--yellow); box-shadow: 0 8px 24px rgba(255, 214, 10, .25); transform: translateY(-2px); }
+.red:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.red__logo { width: 60px; height: 60px; border-radius: 12px; flex: none; }
+.red__texto { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.red__texto strong { font-size: 18px; font-weight: 900; }
+.red__texto small { color: var(--muted); font-size: 15px; }
+.red__flecha { color: var(--blue); font-weight: 900; font-size: 20px; }
+@media (max-width: 480px) {
+  .red { gap: 12px; padding: 12px 14px 12px 12px; }
+  .red__logo { width: 48px; height: 48px; }
+  .red__texto strong { font-size: 16px; }
+  .red__texto small { font-size: 13px; }
+}
 @media (max-width: 640px) {
   .confs { grid-template-columns: 1fr; gap: 12px; }
   .conf { height: 96px; }
