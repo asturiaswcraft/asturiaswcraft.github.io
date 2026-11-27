@@ -473,6 +473,42 @@ section[id] { scroll-margin-top: 12px; }
 }
 .button:hover, .button:focus-visible { transform: translateY(-2px); }
 
+/* Próximo evento */
+.next-event {
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--line); /* separación con Qué hacemos */
+}
+.next-event__card {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 28px;
+  align-items: center;
+  padding: 18px;
+  background: var(--card);
+  border: 2px solid var(--yellow);
+  border-radius: calc(var(--radius) + 4px);
+  box-shadow: 0 12px 30px rgba(10, 102, 255, .12);
+}
+.next-event__poster { display: block; border-radius: var(--radius); overflow: hidden; }
+.next-event__poster img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .25s ease; }
+.next-event__poster:hover img { transform: scale(1.02); }
+.next-event__title { margin: 0 0 14px; font-size: clamp(22px, 2.6vw, 30px); font-weight: 900; line-height: 1.2; }
+.next-event__info { display: flex; gap: 10px; margin: 0 0 10px; font-size: 18px; font-weight: 700; }
+.next-event__info small { display: block; font-weight: 600; font-size: 15px; color: var(--muted); }
+.next-event__info span[aria-hidden] { flex: none; }
+.next-event .button { margin-top: 10px; }
+@media (max-width: 760px) {
+  .next-event { padding-top: 40px; padding-bottom: 40px; }
+  .next-event .section__title { font-size: 26px; margin-bottom: 16px; }
+  .next-event__card { grid-template-columns: 1fr; gap: 12px; padding: 10px; border-radius: var(--radius); }
+  .next-event__poster { border-radius: 10px; }
+  .next-event__body { padding: 0 6px 6px; }
+  .next-event__title { font-size: 19px; margin-bottom: 10px; }
+  .next-event__info { gap: 8px; margin-bottom: 6px; font-size: 14px; }
+  .next-event__info small { font-size: 13px; }
+  .next-event .button { margin-top: 6px; padding: 10px 18px; font-size: 15px; }
+}
+
 /* Equipo actual: banda suave a todo el ancho con el patrón casi invisible */
 .section--soft {
   max-width: none;
@@ -550,6 +586,37 @@ section[id] { scroll-margin-top: 12px; }
   .people--paused .person { width: 110px; }
   .people--paused .person__avatar { width: 64px; height: 64px; }
   .people--paused .person__name { font-size: 13px; }
+}
+
+/* Conferencias amigas */
+#colaboran { padding-bottom: 24px; }
+.confs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.conf {
+  display: grid;
+  place-items: center;
+  height: 120px;
+  padding: 20px 28px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.conf img { max-width: 100%; height: 44px; width: auto; object-fit: contain; }
+.conf img[src*="t3chfest"] { height: 34px; }
+.conf:hover, .conf:focus-visible { border-color: var(--yellow); box-shadow: 0 8px 24px rgba(255, 214, 10, .25); transform: translateY(-2px); }
+.conf:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .confs { grid-template-columns: 1fr; gap: 12px; }
+  .conf { height: 96px; }
+  .conf img { height: 38px; }
+  .conf img[src*="t3chfest"] { height: 30px; }
 }
 
 /* Colaboradores */

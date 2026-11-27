@@ -4,7 +4,10 @@
 - Lee la página de la comunidad en saraos.tech y la de cada evento.
 - Se queda con los 4 eventos más recientes (los próximos incluidos).
 - Descarga los carteles a assets/eventos/ (redimensionados a webp si hay Pillow).
-- Reescribe el bloque entre <!-- EVENTOS:INICIO --> y <!-- EVENTOS:FIN -->.
+- Reescribe el bloque entre <!-- EVENTOS:INICIO --> y <!-- EVENTOS:FIN -->
+  con los eventos ya celebrados.
+- Si hay un evento próximo, rellena el bloque entre <!-- PROXIMO:INICIO -->
+  y <!-- PROXIMO:FIN --> con su sección; si no, lo deja vacío.
 
 Si algo falla al leer Saraos, termina con error sin tocar ningún fichero.
 Solo usa la librería estándar; Pillow es opcional.
@@ -36,6 +39,11 @@ RAIZ = Path(__file__).resolve().parent.parent
 INDEX = RAIZ / "index.html"
 DIR_CARTELES = RAIZ / "assets" / "eventos"
 INICIO, FIN = "<!-- EVENTOS:INICIO -->", "<!-- EVENTOS:FIN -->"
+P_INICIO, P_FIN = "<!-- PROXIMO:INICIO -->", "<!-- PROXIMO:FIN -->"
+MADRID = ZoneInfo("Europe/Madrid")
+DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+MESES_LARGOS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+                "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 
 MESES = {
     "enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6,
@@ -55,6 +63,10 @@ class Evento:
     ciudad: str
     cartel_url: str
     cartel_fichero: str = ""
+    inicio: datetime | None = None  # hora local de Madrid
+    fin: datetime | None = None
+    lugar: str = ""
+    direccion: str = ""
 
 
 def descargar(url: str, intentos: int = 4) -> tuple[bytes, str]:
@@ -125,6 +137,24 @@ def ciudad_de(direccion: str, lugar: str) -> str:
     return "Asturias"
 
 
+def datos_exactos(pagina: str, slug: str) -> tuple[datetime | None, datetime | None]:
+    """Saraos incrusta en la página el inicio y fin exactos (UTC) del evento."""
+    plano = pagina.replace('\\"', '"')
+    k = plano.find(f'"slug":"{slug}"')
+    if k < 0:
+        return None, None
+    ini = max(0, k - 3000)
+    zona = plano[ini: k + 3000]
+    def leer(campo: str) -> datetime | None:
+        # el más cercano al slug: la página trae también datos de otros eventos
+        ms = list(re.finditer(rf'"{campo}":"(20\d\d-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?Z)"', zona))
+        if not ms:
+            return None
+        m = min(ms, key=lambda m: abs(ini + m.start() - k))
+        return datetime.fromisoformat(m.group(1).replace("Z", "+00:00")).astimezone(MADRID)
+    return leer("startAt"), leer("endAt")
+
+
 def leer_evento(ruta: str, hoy: date) -> Evento:
     url = BASE + ruta
     pagina = texto(url)
@@ -153,7 +183,12 @@ def leer_evento(ruta: str, hoy: date) -> Evento:
     if cartel.startswith("/"):
         cartel = BASE + cartel
 
-    return Evento(url, titulo, fecha, ciudad_de(direccion, lugar), cartel)
+    inicio, fin = datos_exactos(pagina, ruta.rsplit("-", 1)[-1])
+    if inicio:
+        fecha = inicio.date()  # con año, sin tener que deducirlo
+
+    return Evento(url, titulo, fecha, ciudad_de(direccion, lugar), cartel,
+                  inicio=inicio, fin=fin, lugar=lugar, direccion=direccion)
 
 
 def guardar_cartel(ev: Evento) -> None:
@@ -189,6 +224,40 @@ def tarjeta(ev: Evento, hoy: date) -> str:
     )
 
 
+def seccion_proximo(ev: Evento) -> str:
+    e = html.escape
+    f = ev.inicio or datetime.combine(ev.fecha, datetime.min.time(), MADRID)
+    cuando = f"{DIAS[f.weekday()].capitalize()} {f.day} de {MESES_LARGOS[f.month - 1]}"
+    if ev.inicio:
+        cuando += f" · {ev.inicio:%H:%M}" + (f" – {ev.fin:%H:%M}" if ev.fin else "")
+    fin_iso = (ev.fin or ev.inicio or f).isoformat()
+    return (
+        f'    <section class="section next-event" id="proximo" data-fin="{e(fin_iso)}">\n'
+        f'      <h2 class="section__title"><span class="brace">{{</span>Próximo evento<span class="brace">}}</span></h2>\n'
+        f'      <article class="next-event__card">\n'
+        f'        <a class="next-event__poster" href="{e(ev.url)}" target="_blank" rel="noopener">\n'
+        f'          <img src="assets/eventos/{e(ev.cartel_fichero)}" alt="Cartel: {e(ev.titulo)}" width="1600" height="900">\n'
+        f'        </a>\n'
+        f'        <div class="next-event__body">\n'
+        f'          <h3 class="next-event__title">{e(ev.titulo)}</h3>\n'
+        f'          <p class="next-event__info"><span aria-hidden="true">📆</span><span>{e(cuando)}</span></p>\n'
+        f'          <p class="next-event__info"><span aria-hidden="true">📍</span><span>{e(ev.lugar or ev.ciudad)}'
+        + (f'<small>{e(ev.direccion)}</small>' if ev.direccion else '') + '</span></p>\n'
+        f'          <a class="button" href="{e(ev.url)}" target="_blank" rel="noopener">Apúntate en Saraos</a>\n'
+        f'        </div>\n'
+        f'      </article>\n'
+        f'    </section>\n'
+    )
+
+
+def reemplazar(texto_html: str, ini: str, fin: str, contenido: str, sangria: str) -> str:
+    if ini not in texto_html or fin not in texto_html:
+        raise ValueError(f"Faltan los marcadores {ini} / {fin} en index.html")
+    a, resto = texto_html.split(ini, 1)
+    _, b = resto.split(fin, 1)
+    return a + ini + "\n" + contenido + sangria + fin + b
+
+
 def main() -> int:
     hoy = datetime.now(ZoneInfo("Europe/Madrid")).date()
 
@@ -207,28 +276,31 @@ def main() -> int:
             eventos.append(leer_evento(r, hoy))
         except Exception as exc:  # un evento raro no debe tumbar el resto
             print(f"Aviso: se omite {r}: {exc}", file=sys.stderr)
-    eventos.sort(key=lambda ev: ev.fecha, reverse=True)
+    ahora = datetime.now(MADRID)
+    def ya_paso(ev: Evento) -> bool:
+        if ev.fin:
+            return ev.fin < ahora
+        return ev.fecha < hoy
+    futuros = sorted((ev for ev in eventos if not ya_paso(ev)), key=lambda ev: ev.fecha)
+    proximo = futuros[0] if futuros else None
+    eventos = sorted((ev for ev in eventos if ya_paso(ev)), key=lambda ev: ev.fecha, reverse=True)
     eventos = eventos[:NUM_EVENTOS]
     if len(eventos) < MIN_EVENTOS:
         print(f"Solo se leyeron {len(eventos)} eventos; no se cambia nada.", file=sys.stderr)
         return 1
 
-    for ev in eventos:
+    todos = eventos + ([proximo] if proximo else [])
+    for ev in todos:
         guardar_cartel(ev)
 
     index = INDEX.read_text(encoding="utf-8")
-    if INICIO not in index or FIN not in index:
-        print("Faltan los marcadores EVENTOS en index.html.", file=sys.stderr)
-        return 1
-    a, resto = index.split(INICIO, 1)
-    _, b = resto.split(FIN, 1)
-    bloque = INICIO + "\n" + "".join(tarjeta(ev, hoy) for ev in eventos) + "        " + FIN
-    nuevo = a + bloque + b
+    nuevo = reemplazar(index, INICIO, FIN, "".join(tarjeta(ev, hoy) for ev in eventos), "        ")
+    nuevo = reemplazar(nuevo, P_INICIO, P_FIN, seccion_proximo(proximo) if proximo else "", "    ")
 
     # Escribimos solo al final, cuando todo ha ido bien
     DIR_CARTELES.mkdir(parents=True, exist_ok=True)
-    usados = {ev.cartel_fichero for ev in eventos}
-    for ev in eventos:
+    usados = {ev.cartel_fichero for ev in todos}
+    for ev in todos:
         destino = DIR_CARTELES / ev.cartel_fichero
         if not destino.exists() or destino.read_bytes() != ev._datos:
             destino.write_bytes(ev._datos)
@@ -238,6 +310,8 @@ def main() -> int:
     if nuevo != index:
         INDEX.write_text(nuevo, encoding="utf-8")
 
+    if proximo:
+        print(f"PRÓXIMO {proximo.inicio or proximo.fecha} · {proximo.lugar} · {proximo.titulo} -> {proximo.cartel_fichero}")
     for ev in eventos:
         print(f"{ev.fecha} · {ev.ciudad} · {ev.titulo} -> {ev.cartel_fichero}")
     return 0

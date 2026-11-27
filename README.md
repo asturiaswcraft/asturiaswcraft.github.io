@@ -1,6 +1,6 @@
 # {ASC} Asturias Software Crafters
 
-Web de la comunidad: https://asturiaswcraft.github.io
+Web de la comunidad: https://asturiascrafters.com (dominio propio, configurado en el fichero `CNAME`; https://asturiaswcraft.github.io redirige aquí)
 
 Es HTML y CSS estático, sin paso de compilación. GitHub Pages publica la rama `main` tal cual.
 
@@ -20,6 +20,9 @@ La sección "Últimos eventos" se actualiza sola cada lunes con la GitHub Action
 - Lee los eventos de la comunidad en Saraos y se queda con los 4 más recientes.
 - Descarga los carteles a `assets/eventos/` y reescribe el bloque entre
   `<!-- EVENTOS:INICIO -->` y `<!-- EVENTOS:FIN -->` de `index.html`.
+- Si hay un evento próximo, genera también la sección "Próximo evento" (entre
+  `<!-- PROXIMO:INICIO -->` y `<!-- PROXIMO:FIN -->`). La página la oculta sola en
+  cuanto el evento termina, aunque la Action todavía no haya vuelto a pasar.
 - Si Saraos falla o cambia su estructura, no toca nada (el error se ve en Actions).
 
 Para lanzarlo a mano (por ejemplo, justo después de publicar un evento):
