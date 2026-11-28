@@ -1413,3 +1413,26 @@ section[id] { scroll-margin-top: 12px; }
 /* En inglés, «What do we talk about?» es más largo que «¿De qué hablamos?» */
 .topics-box__title:lang(en) { font-size: clamp(34px, 5.6vw, 76px); }
 @media (max-width: 560px) { .topics-box__title:lang(en) { font-size: 25px; } }
+
+/* Catálogo en móvil: desplegable de temporadas en lugar de las pastillas T4…T1 */
+.archive__select { display: none; }
+@media (max-width: 640px) {
+  .archive__top .archive__nav { display: none; }
+  .archive__home { white-space: nowrap; }
+  .archive__select {
+    display: block;
+    margin-left: auto;
+    min-width: 0;
+    max-width: 52vw;
+    padding: 7px 30px 7px 12px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+    color: #fff;
+    font: 800 14px "Nunito Sans", system-ui, sans-serif;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .archive__select option { color: var(--ink); }
+  .archive__select:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+}

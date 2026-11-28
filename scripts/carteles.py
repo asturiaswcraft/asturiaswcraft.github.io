@@ -248,6 +248,15 @@ def pagina(carteles: list[Cartel], css_v: str) -> str:
         por_temp.setdefault(n, []).append(c)
         etiquetas[n] = etiqueta
     nav = "".join(f'<a href="#temporada-{n}">T{n}</a>' for n in sorted(por_temp, reverse=True))
+    # En móvil, las temporadas van en un desplegable en vez de en pastillas
+    desplegable = (
+        '<select class="archive__select" aria-label="Ir a una temporada" '
+        'onchange="if (this.value) location.hash = this.value">'
+        '<option value="" selected disabled>Temporadas</option>'
+        + "".join(f'<option value="#temporada-{n}">T{n} · {etiquetas[n]}</option>'
+                  for n in sorted(por_temp, reverse=True))
+        + '</select>'
+    )
     secciones = ""
     for n in sorted(por_temp, reverse=True):
         lista = sorted(por_temp[n], key=lambda c: c.inicio, reverse=True)
@@ -278,6 +287,7 @@ def pagina(carteles: list[Cartel], css_v: str) -> str:
   <header class="archive__top">
     <a class="archive__home" href="./">← Volver</a>
     <nav class="archive__nav" aria-label="Temporadas">{nav}</nav>
+    {desplegable}
     {selector('catalogo')}
   </header>
 

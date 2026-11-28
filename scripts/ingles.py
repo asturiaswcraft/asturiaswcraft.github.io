@@ -127,6 +127,8 @@ CATALOGO = [
     ("Todos los carteles de los eventos de Asturias Software Crafters, temporada a temporada.",
      "All the posters for Asturias Software Crafters events, season by season."),
     ('aria-label="Temporadas"', 'aria-label="Seasons"'),
+    ('aria-label="Ir a una temporada"', 'aria-label="Go to a season"'),
+    ('disabled>Temporadas</option>', 'disabled>Seasons</option>'),
     ("Carteles de Asturias Software Crafters", "Asturias Software Crafters posters"),
     ("¿De qué hablamos?", "What do we talk about?"),
     ("Call For Things: propón tu idea", "Call For Things: suggest your idea"),
