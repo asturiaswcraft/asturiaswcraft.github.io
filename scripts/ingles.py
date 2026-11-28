@@ -99,8 +99,7 @@ INICIO = [
     ("Avisos, ofertas de empleo, salidas a otros eventos…", "Announcements, job vacancies, trips to other events…"),
     ("Últimos eventos", "Latest events"),
     ("📍 La localización exacta puede cambiar en cada evento: echa un vistazo a cada convocatoria para saber dónde nos vemos.",
-     "📍 The exact location may vary for each event: check each event listing to find out where we're meeting. "
-     "Events are held in Spanish."),
+     "📍 The exact location may vary for each event: check each event listing to find out where we're meeting."),
     ("Ver todos los eventos →", "View all events →"),
     ("Equipo actual", "Current team"),
     ("En pausa", "On a break"),
@@ -355,6 +354,10 @@ def traducir(t: str, pagina: str) -> tuple[str, list[str]]:
         t = re.sub(r" · (\d+) eventos?<", lambda m: f" · {m[1]} event{'s' if m[1] != '1' else ''}<", t)
     if pagina == "inicio":
         t = re.sub(r'title="Temporada (\d+)"', r'title="Season \1"', t)
+        # Solo en inglés: aviso de que los eventos son en castellano, bajo la misión
+        t = re.sub(r'(<p class="band__subtitle">.*?</p>)',
+                   r'\1\n        <p class="band__nota">* Our events are mostly in Spanish, although we '
+                   r"don't rule out holding some in English in the future.</p>", t, count=1)
     if pagina == "stats":
         t = re.sub(r" · (\d+) eventos<", r" · \1 events<", t)
         t = re.sub(r"\bde (\d+), con apoyo de empresas e instituciones", r"out of \1, backed by companies and institutions", t)
