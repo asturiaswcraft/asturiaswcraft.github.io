@@ -1275,3 +1275,67 @@ section[id] { scroll-margin-top: 12px; }
   .coc__texto h2 { font-size: 19px; margin-top: 22px; }
   .coc__texto p, .coc__texto li { font-size: 15px; }
 }
+
+/* Página de estadísticas (la genera scripts/estadisticas.py) */
+.stats { max-width: 980px; margin: 0 auto; }
+.stats__intro { font-size: 19px; color: var(--muted); margin: 0 0 28px; }
+.stats__grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+}
+.stat {
+  display: grid; align-content: start; gap: 4px;
+  padding: 22px 22px 20px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+}
+.stat__num { font-size: clamp(38px, 4.4vw, 54px); font-weight: 900; line-height: 1; color: var(--blue); letter-spacing: -.02em; }
+.stat__txt { font-size: 17px; font-weight: 800; }
+.stat__extra { font-size: 14px; color: var(--muted); }
+.stat--destacado { background: var(--yellow); border-color: var(--yellow); }
+.stat--destacado .stat__num { color: var(--ink); }
+.stat--destacado .stat__extra { color: #5b4a00; }
+/* Eventos ASC: con el amarillo de la pegatina {ASC} como acento */
+.stat--asc { border-color: var(--yellow); }
+.stats__sub { margin: 40px 0 14px; font-size: 22px; font-weight: 900; }
+.stats__sub small { margin-left: 8px; font-size: 15px; font-weight: 700; color: var(--muted); }
+.bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.bar { display: grid; grid-template-columns: 110px 1fr 150px; align-items: center; gap: 14px; }
+.bar__label { font-weight: 900; font-size: 17px; }
+.bar__label small { display: block; font-size: 13px; font-weight: 600; color: var(--muted); }
+.bar__actual {
+  display: inline-block; margin-top: 3px; padding: 1px 7px;
+  border-radius: 999px; background: var(--yellow); color: var(--ink);
+  font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: .04em;
+}
+.bar--actual .bar__fill { background: repeating-linear-gradient(-45deg, var(--blue) 0 10px, #3d86ff 10px 20px); }
+.bar__track { height: 22px; background: var(--card); border: 2px solid var(--line); border-radius: 999px; overflow: hidden; }
+.bar__fill { display: block; height: 100%; background: var(--blue); border-radius: 999px; }
+.bar__value { font-size: 20px; font-weight: 900; }
+.bar__value small { font-size: 13px; font-weight: 600; color: var(--muted); }
+.redes-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.red-stat {
+  display: grid; justify-items: center; gap: 2px;
+  padding: 16px 8px;
+  background: var(--card); border: 2px solid var(--line); border-radius: var(--radius);
+}
+.red-stat__num { font-size: 30px; font-weight: 900; line-height: 1.1; color: var(--blue); }
+.red-stat__txt { font-size: 14px; font-weight: 800; color: var(--muted); }
+.stats__nota { margin: 32px 0 0; font-size: 14px; color: var(--muted); font-style: italic; }
+.stats__nota a { color: var(--blue); font-weight: 800; }
+@media (max-width: 760px) {
+  .stats__grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .redes-stats { grid-template-columns: repeat(3, 1fr); }
+  .bar { grid-template-columns: 70px 1fr 64px; gap: 10px; }
+  .bar__value small { display: none; }
+}
+@media (max-width: 480px) {
+  .stats__intro { font-size: 16px; margin-bottom: 18px; }
+  .stat { padding: 14px 14px 12px; }
+  .stat__txt { font-size: 14px; }
+  .stat__extra { font-size: 12px; }
+  .stats__sub { font-size: 19px; margin-top: 30px; }
+  .red-stat__num { font-size: 24px; }
+  .red-stat__txt { font-size: 12px; }
+}

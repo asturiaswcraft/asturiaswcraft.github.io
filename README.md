@@ -62,3 +62,20 @@ python3 scripts/carteles.py --originales ../asc-carteles
 conducta publicado en https://saraos.tech/@asturias-software-crafters/community. Es una página
 estática: si se cambia el código en Saraos, hay que actualizarla a mano. Es una adaptación del
 Berlin Code of Conduct (CC BY-SA 4.0), así que la atribución del final debe mantenerse.
+
+## Estadísticas
+
+`stats.html` (https://asturiascrafters.com/stats) muestra la comunidad en números (eventos, inscripciones, ponentes, patrocinio,
+eventos ASC y redes). La genera `scripts/estadisticas.py` con la API de Saraos y las cifras públicas
+de Telegram y Bluesky, y la actualiza la Action semanal.
+
+Lo que no tiene dato público se mantiene a mano en el propio script:
+
+- `PONENTES`: añadir cada ponente nuevo. `PONENTES_SIN_CARTEL`: los que no salen con nombre en los carteles.
+- `MANUALES`: seguidores de LinkedIn y X.
+- `SIN_PATROCINIO`: eventos sin patrocinador; el resto cuenta como patrocinado.
+- `INSCRIPCION_FUERA`: eventos cuya inscripción no se hizo en Saraos (no cuentan en medias ni récords).
+- `INSCRITOS_MANUALES`: cifras de inscritos corregidas a mano.
+
+Los eventos ASC (sin ponente) son los de la lista `ASC_EVENT` de `scripts/carteles.py`, la misma que
+pone la pegatina {ASC} en el catálogo.
