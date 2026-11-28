@@ -41,10 +41,15 @@ jobs:
         continue-on-error: true
         run: python scripts/estadisticas.py
 
+      - name: Generar la versión en inglés (en/)
+        # Siempre la última: traduce lo que han actualizado los pasos anteriores
+        continue-on-error: true
+        run: python scripts/ingles.py
+
       - name: Commit y push si hay cambios
         id: commit
         run: |
-          git add -A index.html assets/eventos catalog.html assets/carteles stats.html
+          git add -A index.html assets/eventos catalog.html assets/carteles stats.html en
           if git diff --cached --quiet; then
             echo "Sin cambios en los eventos."
             echo "cambios=false" >> "$GITHUB_OUTPUT"

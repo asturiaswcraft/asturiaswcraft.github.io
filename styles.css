@@ -1305,7 +1305,7 @@ section[id] { scroll-margin-top: 12px; }
 .bar__label { font-weight: 900; font-size: 17px; }
 .bar__label small { display: block; font-size: 13px; font-weight: 600; color: var(--muted); }
 .bar__actual {
-  display: inline-block; margin-top: 3px; padding: 1px 7px;
+  display: inline-block; margin-top: 3px; padding: 1px 7px; white-space: nowrap;
   border-radius: 999px; background: var(--yellow); color: var(--ink);
   font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: .04em;
 }
@@ -1316,18 +1316,37 @@ section[id] { scroll-margin-top: 12px; }
 .bar__value small { font-size: 13px; font-weight: 600; color: var(--muted); }
 .redes-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
 .red-stat {
+  position: relative; overflow: hidden; isolation: isolate;
   display: grid; justify-items: center; gap: 2px;
   padding: 16px 8px;
   background: var(--card); border: 2px solid var(--line); border-radius: var(--radius);
 }
 .red-stat__num { font-size: 30px; font-weight: 900; line-height: 1.1; color: var(--blue); }
 .red-stat__txt { font-size: 14px; font-weight: 800; color: var(--muted); }
+/* Logo de cada red, grande y muy tenue, de fondo */
+.red-stat__marca {
+  position: absolute; z-index: -1;
+  right: -10px; bottom: -14px;
+  width: 78px; height: 78px;
+  display: grid; place-items: center;
+  font-size: 64px; line-height: 1;
+  opacity: .1;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+.red-stat__marca svg { width: 100%; height: 100%; }
+.red-stat--linkedin .red-stat__marca { color: #0a66c2; }
+.red-stat--x .red-stat__marca { color: #000; }
+.red-stat--telegram .red-stat__marca { color: #229ed9; }
+.red-stat--bluesky .red-stat__marca { color: #0085ff; }
+.red-stat--saraos .red-stat__marca { opacity: .16; }
 .stats__nota { margin: 32px 0 0; font-size: 14px; color: var(--muted); font-style: italic; }
 .stats__nota a { color: var(--blue); font-weight: 800; }
 @media (max-width: 760px) {
   .stats__grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .redes-stats { grid-template-columns: repeat(3, 1fr); }
-  .bar { grid-template-columns: 70px 1fr 64px; gap: 10px; }
+  .bar { grid-template-columns: 76px 1fr 44px; gap: 10px; }
+  .bar__actual { padding: 1px 6px; font-size: 10px; letter-spacing: .02em; }
   .bar__value small { display: none; }
 }
 @media (max-width: 480px) {
@@ -1339,3 +1358,42 @@ section[id] { scroll-margin-top: 12px; }
   .red-stat__num { font-size: 24px; }
   .red-stat__txt { font-size: 12px; }
 }
+
+/* Selector de idioma ES | EN (arriba a la derecha en todas las páginas) */
+.lang {
+  display: inline-flex;
+  flex: none;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 999px;
+  background: rgba(18, 21, 28, .28);
+  backdrop-filter: blur(4px);
+}
+.lang a {
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: .04em;
+  text-decoration: none;
+}
+.lang a[aria-current="page"] { background: var(--yellow); color: var(--ink); }
+.lang a:not([aria-current]):hover, .lang a:not([aria-current]):focus-visible { background: rgba(255, 255, 255, .22); outline: none; }
+.archive__top .archive__nav { margin-left: auto; min-width: 0; }
+.archive__top .lang { background: rgba(255, 255, 255, .16); }
+/* Portada: en escritorio, en el pie; en móvil, como última opción del menú */
+.footer__lang { margin: 10px 0 4px; }
+.footer__lang .lang, .mnav__lang .lang { background: rgba(18, 21, 28, .08); backdrop-filter: none; }
+.footer__lang .lang a:not([aria-current]), .mnav__lang .lang a:not([aria-current]) { color: var(--ink); }
+.footer__lang .lang a:not([aria-current]):hover, .mnav__lang .lang a:not([aria-current]):hover { background: rgba(18, 21, 28, .1); }
+@media (max-width: 640px) {
+  .footer__lang { display: none; }
+  .lang a { padding: 3px 8px; font-size: 12px; }
+  .mnav__lang { display: flex; justify-content: center; padding-top: 8px; }
+  .mnav__lista .mnav__lang .lang a { display: inline-block; padding: 6px 18px; border-radius: 999px; font-size: 14px; }
+  .mnav__lista .mnav__lang .lang a[aria-current] { background: var(--yellow); color: var(--ink); }
+}
+/* En inglés, «What do we talk about?» es más largo que «¿De qué hablamos?» */
+.topics-box__title:lang(en) { font-size: clamp(34px, 5.6vw, 76px); }
+@media (max-width: 560px) { .topics-box__title:lang(en) { font-size: 25px; } }

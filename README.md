@@ -79,3 +79,23 @@ Lo que no tiene dato público se mantiene a mano en el propio script:
 
 Los eventos ASC (sin ponente) son los de la lista `ASC_EVENT` de `scripts/carteles.py`, la misma que
 pone la pegatina {ASC} en el catálogo.
+
+## Versión en inglés
+
+La web está también en inglés en `en/` (https://asturiascrafters.com/en/). Esas páginas no se
+editan a mano: las genera `scripts/ingles.py` a partir de las castellanas, ajustando rutas,
+idioma y selector ES/EN, y traduciendo los textos con las tablas del propio script. Los títulos
+de los eventos se quedan en castellano (los eventos son en castellano).
+
+Cada vez que cambies un texto en castellano, actualiza su traducción en `scripts/ingles.py` y
+ejecuta:
+
+```bash
+python3 scripts/ingles.py
+```
+
+El script avisa si alguna traducción ya no encuentra su texto. La Action semanal lo ejecuta al
+final, así que eventos, carteles y estadísticas llegan solos a la versión inglesa.
+
+El selector ES/EN (`scripts/idiomas.py`) está en la barra de arriba de las subpáginas y, en la
+portada, en el pie (escritorio) y como última opción del menú (móvil).

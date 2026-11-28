@@ -24,6 +24,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from actualizar_eventos import BASE, COMUNIDAD, MADRID, ciudad_de, texto  # noqa: E402
 from carteles import API, ASC_EVENT, MESES_CORTOS, gracias, limpiar, temporada  # noqa: E402
+from idiomas import alternativos, selector  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 PAGINA = RAIZ / "stats.html"
@@ -152,6 +153,18 @@ def calcular(eventos: list[dict]) -> dict:
     }
 
 
+def marca_de_agua(red: str) -> str:
+    """Logo de la red como marca de agua: los mismos iconos que la sección Enlaces de la portada."""
+    if red == "saraos":
+        return '<span class="red-stat__marca" aria-hidden="true">💃</span>'
+    portada = (RAIZ / "index.html").read_text(encoding="utf-8")
+    m = re.search(rf'link__emoji--{red}" aria-hidden="true">(<svg.*?</svg>)', portada)
+    if not m:
+        return ""
+    svg = re.sub(r' width="\d+" height="\d+"', "", m.group(1))
+    return f'<span class="red-stat__marca" aria-hidden="true">{svg}</span>'
+
+
 def fmt(n: int | None) -> str:
     return "—" if n is None else f"{n:,}".replace(",", ".")
 
@@ -178,7 +191,7 @@ def pagina(d: dict, redes: dict[str, int | None], css_v: str) -> str:
         for n, et, m, k in d["por_temporada"])
     ciudades = " · ".join(f"{e(c)} {k}" for c, k in d["ciudades"])
     redes_li = "".join(
-        f'        <li class="red-stat red-stat--{clave}"><span class="red-stat__num">{fmt(redes.get(clave))}</span>'
+        f'        <li class="red-stat red-stat--{clave}">{marca_de_agua(clave)}<span class="red-stat__num">{fmt(redes.get(clave))}</span>'
         f'<span class="red-stat__txt">{nombre}</span></li>\n'
         for clave, nombre in (("linkedin", "LinkedIn"), ("x", "X"), ("saraos", "Saraos"),
                               ("telegram", "Telegram"), ("bluesky", "Bluesky")))
@@ -191,6 +204,7 @@ def pagina(d: dict, redes: dict[str, int | None], css_v: str) -> str:
   <title>Estadísticas · ASC</title>
   <meta name="description" content="Asturias Software Crafters en números: eventos, inscripciones, ponentes y redes.">
   <link rel="canonical" href="https://asturiascrafters.com/stats">
+  {alternativos('stats')}
   <link rel="icon" href="assets/logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -201,6 +215,7 @@ def pagina(d: dict, redes: dict[str, int | None], css_v: str) -> str:
   <!-- Generado por scripts/estadisticas.py: no editar a mano -->
   <header class="archive__top">
     <a class="archive__home" href="./">← Volver</a>
+    {selector('stats')}
   </header>
 
   <main>

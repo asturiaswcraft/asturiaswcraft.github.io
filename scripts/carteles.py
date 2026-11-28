@@ -30,6 +30,7 @@ from actualizar_eventos import (  # noqa: E402
     BASE, COMUNIDAD, MADRID, MESES_CORTOS, ciudad_de, descargar, leer_evento, texto,
 )
 from temas import GRUPO, puntuar  # noqa: E402
+from idiomas import alternativos, selector  # noqa: E402
 
 COMUNIDAD_ID = "e8c89547-f3d3-4e86-abe3-24da616e1f50"
 API = f"{BASE}/api/communities/{COMUNIDAD_ID}/events"
@@ -265,6 +266,7 @@ def pagina(carteles: list[Cartel], css_v: str) -> str:
   <title>Catalog · ASC</title>
   <meta name="description" content="Todos los carteles de los eventos de Asturias Software Crafters, temporada a temporada.">
   <link rel="canonical" href="https://asturiascrafters.com/catalog.html">
+  {alternativos('catalogo')}
   <link rel="icon" href="assets/logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -276,6 +278,7 @@ def pagina(carteles: list[Cartel], css_v: str) -> str:
   <header class="archive__top">
     <a class="archive__home" href="./">← Volver</a>
     <nav class="archive__nav" aria-label="Temporadas">{nav}</nav>
+    {selector('catalogo')}
   </header>
 
   <main>

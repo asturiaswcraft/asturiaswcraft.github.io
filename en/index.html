@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASC</title>
+  <meta name="description" content="Our mission is to create a meeting place for learning and building a community centred around technology.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Asturias Software Crafters">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="ASC: Your community in Asturias">
+  <meta property="og:description" content="Our mission is to create a meeting place for learning and building a community centred around technology.">
+  <meta property="og:image" content="https://asturiascrafters.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ASC: Your community in Asturias">
+  <meta property="og:url" content="https://asturiascrafters.com/en/">
+  <link rel="canonical" href="https://asturiascrafters.com/en/">
+  <link rel="alternate" hreflang="es" href="https://asturiascrafters.com/">
+  <link rel="alternate" hreflang="en" href="https://asturiascrafters.com/en/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ASC: Your community in Asturias">
+  <meta name="twitter:description" content="Our mission is to create a meeting place for learning and building a community centred around technology.">
+  <meta name="twitter:image" content="https://asturiascrafters.com/assets/og-image.jpg">
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800;6..12,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=2026-11-28zn">
+</head>
+<body>
+
+  <!-- Banner móvil: Got something to share? -->
+  <a class="ticker" href="https://go.asturiascrafters.com/c4t" target="_blank" rel="noopener" aria-label="Got something to share? Call for things open">
+    <span class="ticker__track" aria-hidden="true">
+      <span class="ticker__item">Got something to share? <span aria-hidden="true">✦</span></span>
+      <span class="ticker__item">Got something to share? <span aria-hidden="true">✦</span></span>
+      <span class="ticker__item">Got something to share? <span aria-hidden="true">✦</span></span>
+      <span class="ticker__item">Got something to share? <span aria-hidden="true">✦</span></span>
+      <span class="ticker__item">Got something to share? <span aria-hidden="true">✦</span></span>
+      <span class="ticker__item">Got something to share? <span aria-hidden="true">✦</span></span>
+      <span class="ticker__item">Got something to share? <span aria-hidden="true">✦</span></span>
+      <span class="ticker__item">Got something to share? <span aria-hidden="true">✦</span></span>
+      <span class="ticker__item">Got something to share? <span aria-hidden="true">✦</span></span>
+      <span class="ticker__item">Got something to share? <span aria-hidden="true">✦</span></span>
+      <span class="ticker__item">Got something to share? <span aria-hidden="true">✦</span></span>
+      <span class="ticker__item">Got something to share? <span aria-hidden="true">✦</span></span>
+      <span class="ticker__item">Got something to share? <span aria-hidden="true">✦</span></span>
+      <span class="ticker__item">Got something to share? <span aria-hidden="true">✦</span></span>
+      <span class="ticker__item">Got something to share? <span aria-hidden="true">✦</span></span>
+      <span class="ticker__item">Got something to share? <span aria-hidden="true">✦</span></span>
+    </span>
+  </a>
+
+  <!-- HERO: imita la composición de los carteles -->
+  <header class="hero">
+    <div class="hero__diagonal" aria-hidden="true"></div>
+
+    <div class="hero__top">
+      <div class="badge">
+        <button class="badge__button" type="button" aria-label="Asturias Software Crafters logo: throw confetti">
+          <img src="../assets/logo.png" alt="" class="badge__logo" width="245" height="245">
+        </button>
+        <span class="badge__season" title="Season 4">4</span>
+      </div>
+      <img src="../assets/logo-letras.png" alt="Asturias Software Crafters" class="wordmark" width="366" height="180">
+    </div>
+
+    <div class="band">
+      <div class="band__inner">
+        <h1 class="band__title"><span class="band__brace">{</span>ASC<span class="band__brace">}</span><span class="band__greeting"><span class="band__dash"> - </span>hello! <button class="wave" type="button" aria-label="Say hello">👋</button></span></h1>
+        <p class="band__subtitle">Our mission is to create a meeting place, in whatever format, to learn and build a community centred around technology.</p>
+      </div>
+    </div>
+
+    <ul class="facts">
+      <li><span class="facts__icon" aria-hidden="true">📍</span>Gijón/Oviedo · Asturias</li>
+      <li><span class="facts__icon" aria-hidden="true">📆</span>One Friday a month</li>
+      <li><span class="facts__icon" aria-hidden="true">🕰️</span>From September to June</li>
+    </ul>
+  </header>
+
+  <!-- Menú móvil -->
+  <nav class="mnav" aria-label="Sections">
+    <button class="mnav__toggle" type="button" aria-expanded="false" aria-controls="mnav-lista" aria-label="Open menu">
+      <span class="mnav__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <ul class="mnav__lista" id="mnav-lista">
+      <li><a href="#que-hacemos">What we do</a></li>
+      <li><a href="#enlaces">Links</a></li>
+      <li><a href="#eventos">Events</a></li>
+      <li><a href="#equipo">Team</a></li>
+      <li><a href="#colaboran">Partners</a></li>
+      <li><a href="#conferencias">Conferences</a></li>
+      <li><a class="mnav__cta" href="https://go.asturiascrafters.com/c4t" target="_blank" rel="noopener">Suggest your idea</a></li>
+      <li class="mnav__lang"><nav class="lang" aria-label="Language"><a href="../" lang="es" hreflang="es">ES</a><a href="./" lang="en" aria-current="page">EN</a></nav></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- Próximo evento: lo genera scripts/actualizar_eventos.py (vacío si no hay) -->
+    <!-- PROXIMO:INICIO -->
+    <section class="section next-event" id="proximo" data-fin="2026-12-11T20:30:00+01:00">
+      <h2 class="section__title"><span class="brace">{</span>Upcoming event<span class="brace">}</span></h2>
+      <article class="next-event__card">
+        <a class="next-event__poster" href="https://saraos.tech/@asturias-software-crafters/events/asc-diciembre-debuggeando-personas-psicologia-para-devs-charla-epus2gtxva5n055n8dm7k" target="_blank" rel="noopener">
+          <img src="../assets/eventos/2026-12-11.webp" alt="Poster: Debuggeando personas, psicología para devs" width="1600" height="900">
+        </a>
+        <div class="next-event__body">
+          <h3 class="next-event__title">Debuggeando personas, psicología para devs</h3>
+          <p class="next-event__info"><span aria-hidden="true">📆</span><span>Friday 11 December · 18:30 – 20:30</span></p>
+          <p class="next-event__info"><span aria-hidden="true">📍</span><span>El Talud de la Ería<small>C. Virgilio Palacio, 1, 33013 Oviedo, Asturias</small></span></p>
+          <a class="button" href="https://saraos.tech/@asturias-software-crafters/events/asc-diciembre-debuggeando-personas-psicologia-para-devs-charla-epus2gtxva5n055n8dm7k" target="_blank" rel="noopener">Sign up on <span class="saraos-logo"><span aria-hidden="true">💃</span>saraos.tech</span></a>
+        </div>
+      </article>
+    </section>
+    <!-- PROXIMO:FIN -->
+
+    <!-- QUÉ HACEMOS -->
+    <section class="section" id="que-hacemos">
+      <div class="section__inner">
+        <h2 class="section__title"><span class="brace">{</span>What we do<span class="brace">}</span></h2>
+        <div class="pillars">
+          <article class="pillar">
+            <header class="pillar__head"><h3><a class="pillar__link" href="catalog.html" title="See all the posters">Talks</a></h3><span class="tag tag--charla">All kinds of topics</span></header>
+            <p>You don't need to be an expert: if you've struggled with something and learnt from it, you've got a talk. Code, AI, product, people… technology is in (almost) everything.</p>
+          </article>
+          <article class="pillar">
+            <header class="pillar__head"><h3>Workshops</h3><span class="tag tag--taller">Bring your laptop</span></header>
+            <p>Hands-on sessions to try out new tools and techniques with your fingers on the keyboard.</p>
+          </article>
+          <article class="pillar">
+            <header class="pillar__head"><h3>Group activities</h3><span class="tag tag--ia">Participatory</span></header>
+            <p>Open spaces, debates and other formats where anyone can sit down and have their say.</p>
+          </article>
+          <article class="pillar">
+            <header class="pillar__head"><h3><a class="pillar__link" href="code-of-conduct.html" title="Read the code of conduct">Community</a></h3><span class="tag tag--nivel">Safe space</span></header>
+            <p>A place to have a good time, meet people from the sector and keep the conversation going over a bite to eat.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENLACES -->
+    <section class="section section--band" id="enlaces">
+      <div class="section__inner">
+      <h2 class="section__title section__title--light"><span class="brace">{</span>Links<span class="brace">}</span></h2>
+      <div class="links">
+        <a class="link link--primary" href="https://saraos.tech/@asturias-software-crafters" target="_blank" rel="noopener">
+          <span class="link__emoji" aria-hidden="true">🎟️</span>
+          <span class="link__text"><strong>Events on <em>Saraos.Tech</em></strong><small>Sign up for the next one</small></span>
+          <span class="link__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="link link--accent" href="https://go.asturiascrafters.com/c4t" target="_blank" rel="noopener">
+          <span class="link__emoji" aria-hidden="true">🎤</span>
+          <span class="link__text"><strong>Suggest your idea</strong><small>Call For Things</small></span>
+          <span class="link__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="link link--wide" href="https://t.me/+F_0R2L0OowljMGY0" target="_blank" rel="noopener">
+          <span class="link__emoji link__emoji--telegram" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M21.9 4.6 18.7 19.8c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.2 13.4 1.3 11.9c-1-.3-1.1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.6z"/></svg></span>
+          <span class="link__text"><strong>Telegram channel</strong><small>Announcements, job vacancies, trips to other events…</small></span>
+          <span class="link__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="link" href="https://linkedin.com/company/asturiaswcraft" target="_blank" rel="noopener">
+          <span class="link__emoji link__emoji--linkedin" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span>
+          <span class="link__text"><strong>LinkedIn</strong><small>/company/asturiaswcraft</small></span>
+          <span class="link__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="link" href="https://bsky.app/profile/asturiascrafters.com" target="_blank" rel="noopener">
+          <span class="link__emoji link__emoji--bluesky" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 10.8c-1.09-2.11-4.05-6.05-6.8-7.99C2.57.94 1.56 1.27.9 1.57.14 1.91 0 3.08 0 3.77c0 .69.38 5.65.62 6.48.82 2.74 3.71 3.66 6.38 3.36l.42-.06-.42.06c-3.91.58-7.39 2-2.83 7.08 5.01 5.19 6.87-1.11 7.83-4.31.95 3.2 2.05 9.27 7.73 4.31 4.27-4.31 1.17-6.5-2.74-7.08l-.42-.06.42.06c2.67.3 5.57-.63 6.38-3.36.25-.83.63-5.79.63-6.48 0-.69-.14-1.86-.9-2.2-.66-.3-1.67-.62-4.3 1.24C16.05 4.75 13.09 8.69 12 10.8z"/></svg></span>
+          <span class="link__text"><strong>Bluesky</strong><small>@asturiascrafters.com</small></span>
+          <span class="link__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="link" href="https://x.com/asturiaswcraft" target="_blank" rel="noopener">
+          <span class="link__emoji link__emoji--x" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93 6.06-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/></svg></span>
+          <span class="link__text"><strong>X</strong><small>@asturiaswcraft</small></span>
+          <span class="link__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="link" href="mailto:asturiascrafters@gmail.com">
+          <span class="link__emoji link__emoji--brand" aria-hidden="true">✉️</span>
+          <span class="link__text"><strong>Email</strong><small>asturiascrafters@gmail.com</small></span>
+          <span class="link__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+      </div>
+    </section>
+
+    <!-- ÚLTIMOS EVENTOS -->
+    <section class="section" id="eventos">
+      <h2 class="section__title"><span class="brace">{</span>Latest events<span class="brace">}</span></h2>
+      <p class="section__note">📍 The exact location may vary for each event: check each event listing to find out where we're meeting. Events are held in Spanish.</p>
+      <div class="events">
+        <!-- EVENTOS:INICIO -->
+        <a class="event" href="https://saraos.tech/@asturias-software-crafters/events/asc-noviembre-que-hace-que-una-empresa-sea-dificil-de-copiar-charla-dtk7e3e58r27lgfjkoy1v" target="_blank" rel="noopener">
+          <img src="../assets/eventos/2026-11-13.webp" alt="Poster: ¿Qué hace que una empresa sea difícil de copiar?" loading="lazy" width="1600" height="900">
+          <div class="event__body">
+            <p class="event__meta">13 Nov 2026 · 📍 Gijón</p>
+            <h3>¿Qué hace que una empresa sea difícil de copiar?</h3>
+          </div>
+        </a>
+        <a class="event" href="https://saraos.tech/@asturias-software-crafters/events/asc-octubre-dev-days-oviedo-fishbowl-charla-and-fishbowl-usn6naix9tmye8oro0o9z" target="_blank" rel="noopener">
+          <img src="../assets/eventos/2026-10-16.webp" alt="Poster: Dev Days Oviedo + Fishbowl" loading="lazy" width="1600" height="900">
+          <div class="event__body">
+            <p class="event__meta">16 Oct 2026 · 📍 Oviedo</p>
+            <h3>Dev Days Oviedo + Fishbowl</h3>
+          </div>
+        </a>
+        <a class="event" href="https://saraos.tech/@asturias-software-crafters/events/asc-septiembre-charlame-como-a-una-de-tus-chicas-asturianas-charla-okhleok46ms4k7v5izdk4" target="_blank" rel="noopener">
+          <img src="../assets/eventos/2026-09-25.webp" alt="Poster: Chárlame como a una de tus chicas asturianas" loading="lazy" width="1600" height="900">
+          <div class="event__body">
+            <p class="event__meta">25 Sep 2026 · 📍 Gijón</p>
+            <h3>Chárlame como a una de tus chicas asturianas</h3>
+          </div>
+        </a>
+        <a class="event" href="https://saraos.tech/@asturias-software-crafters/events/asturias-software-crafters-junio-el-juego-de-la-oca-del-emprendimiento-charla-fin-temporada-3-uuw58y44kbdzoo7hegafz" target="_blank" rel="noopener">
+          <img src="../assets/eventos/2026-06-12.webp" alt="Poster: El juego de la oca del emprendimiento" loading="lazy" width="1600" height="900">
+          <div class="event__body">
+            <p class="event__meta">12 Jun 2026 · 📍 Oviedo</p>
+            <h3>El juego de la oca del emprendimiento</h3>
+          </div>
+        </a>
+        <!-- EVENTOS:FIN -->
+      </div>
+      <p class="more"><a href="https://saraos.tech/@asturias-software-crafters/events" target="_blank" rel="noopener">View all events →</a></p>
+    </section>
+
+    <!-- EQUIPO ACTUAL -->
+    <section class="section section--soft" id="equipo">
+      <div class="section__inner">
+      <h2 class="section__title"><span class="brace">{</span>Current team<span class="brace">}</span></h2>
+      <ul class="people">
+          <li class="person">
+            <img class="person__avatar" src="../assets/equipo/santiago-martin-agra.webp" alt="" width="240" height="240" loading="lazy">
+            <span class="person__name">Santiago Martín</span>
+            <span class="person__icons">
+              <a class="person__icon person__icon--linkedin" href="https://www.linkedin.com/in/santiago-martin-agra/" target="_blank" rel="noopener" aria-label="Santiago Martín's LinkedIn" title="Santiago Martín's LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+              <a class="person__icon person__icon--x" href="https://x.com/SantiMA10" target="_blank" rel="noopener" aria-label="Santiago Martín's X" title="Santiago Martín's X"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93 6.06-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/></svg></a>
+              <a class="person__icon person__icon--web" href="https://santiagomartin.dev/" target="_blank" rel="noopener" aria-label="Santiago Martín's website" title="Santiago Martín's website"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5S9.4 5.3 12 2.5z"/></svg></a>
+            </span>
+          </li>
+          <li class="person">
+            <img class="person__avatar" src="../assets/equipo/adrian-aguado.webp" alt="" width="240" height="240" loading="lazy">
+            <span class="person__name">Adrián Aguado</span>
+            <span class="person__icons">
+              <a class="person__icon person__icon--linkedin" href="https://www.linkedin.com/in/adrianaguado/" target="_blank" rel="noopener" aria-label="Adrián Aguado's LinkedIn" title="Adrián Aguado's LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+              <a class="person__icon person__icon--x" href="https://x.com/aguadotzn" target="_blank" rel="noopener" aria-label="Adrián Aguado's X" title="Adrián Aguado's X"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93 6.06-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/></svg></a>
+            </span>
+          </li>
+          <li class="person">
+            <img class="person__avatar" src="../assets/equipo/david-garcia.webp" alt="" width="240" height="240" loading="lazy">
+            <span class="person__name">David García</span>
+            <span class="person__icons">
+              <a class="person__icon person__icon--linkedin" href="https://www.linkedin.com/in/davidgarcialorigados/" target="_blank" rel="noopener" aria-label="David García's LinkedIn" title="David García's LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+            </span>
+          </li>
+      </ul>
+      <ul class="people people--paused">
+          <li class="person person--paused">
+            <img class="person__avatar" src="../assets/equipo/manu-rodriguez.webp" alt="" width="240" height="240" loading="lazy">
+            <span class="person__name">Manu Rodríguez</span>
+            <span class="tag tag--nivel person__status">On a break</span>
+          </li>
+          <li class="person person--paused">
+            <img class="person__avatar" src="../assets/equipo/hugo-perez-fernandez.webp" alt="" width="240" height="240" loading="lazy">
+            <span class="person__name">Hugo Pérez</span>
+            <span class="tag tag--nivel person__status">On a break</span>
+          </li>
+      </ul>
+      <h3 class="past-partners__title red__titulo">We're part of</h3>
+      <a class="red" href="https://communitybuilders.dev/" target="_blank" rel="noopener">
+        <img class="red__logo" src="../assets/comunidades/community-builders.png" alt="" width="200" height="200" loading="lazy">
+        <span class="red__texto"><strong>Community Builders</strong><small>The network of people who drive Spanish-speaking tech communities</small></span>
+        <span class="red__flecha" aria-hidden="true">→</span>
+      </a>
+      </div>
+    </section>
+
+    <!-- COLABORADORES -->
+    <section class="section" id="colaboran">
+      <h2 class="section__title"><span class="brace">{</span>Partners<span class="brace">}</span></h2>
+      <div class="partners">
+        <div class="partner"><img src="../assets/colaboradores/oviedo.png" alt="Oviedo City Council" width="462" height="208" loading="lazy"></div>
+        <div class="partner"><img src="../assets/colaboradores/talud-de-la-eria.png" alt="Talud de la Ería, co-working space" width="464" height="205" loading="lazy"></div>
+        <div class="partner"><img src="../assets/colaboradores/gijon-ateneo-la-calzada.png" alt="Gijón City Council, Citizen Relations Service, CMI Ateneo de La Calzada" width="2000" height="650" loading="lazy"></div>
+        <a class="partner partner--cta" href="mailto:asturiascrafters@gmail.com?subject=I%27d%20like%20to%20collaborate%20with%20ASC">
+          <span class="partner__plus" aria-hidden="true">+</span>
+          <strong>Want to get involved?</strong>
+          <small>Drop us a line</small>
+        </a>
+      </div>
+      <h3 class="past-partners__title">They've also supported us</h3>
+      <ul class="past-partners">
+        <li><a class="past-partner" href="https://www.lucegijon.es/campusluce/es/" target="_blank" rel="noopener" title="Luce Gijón"><img src="../assets/colaboradores/pasados/luce-gijon.png" alt="Luce Gijón" width="233" height="90" loading="lazy"></a></li>
+        <li><a class="past-partner" href="https://www.ceei.es/" target="_blank" rel="noopener" title="CEEI Asturias"><img src="../assets/colaboradores/pasados/ceei-asturias.png" alt="CEEI Asturias" width="285" height="78" loading="lazy"></a></li>
+        <li><a class="past-partner" href="https://www.ceei.es/" target="_blank" rel="noopener" title="Asturias Talent Paradise"><img src="../assets/colaboradores/pasados/asturias-talent-paradise.svg" alt="Asturias Talent Paradise" width="214" height="82" loading="lazy"></a></li>
+        <li><a class="past-partner" href="https://www.asturiaspower.es/" target="_blank" rel="noopener" title="Asturias Power"><img src="../assets/colaboradores/pasados/asturias-power.png" alt="Asturias Power" width="400" height="181" loading="lazy"></a></li>
+        <li><a class="past-partner" href="https://elcamaleonderubik.com/" target="_blank" rel="noopener" title="El Camaleón de Rubik"><img src="../assets/colaboradores/pasados/camaleon-de-rubik.png" alt="El Camaleón de Rubik" width="369" height="150" loading="lazy"></a></li>
+        <li><a class="past-partner" href="https://web.meetcleo.com/" target="_blank" rel="noopener" title="Cleo"><img src="../assets/colaboradores/pasados/cleo.png" alt="Cleo" width="300" height="150" loading="lazy"></a></li>
+        <li><a class="past-partner" href="https://github.com/" target="_blank" rel="noopener" title="GitHub"><img src="../assets/colaboradores/pasados/github.svg" alt="GitHub" width="416" height="95" loading="lazy"></a></li>
+        <li><a class="past-partner" href="https://www.spacesworks.com/" target="_blank" rel="noopener" title="Spaces"><img src="../assets/colaboradores/pasados/spaces.png" alt="Spaces" width="540" height="92" loading="lazy"></a></li>
+        <li><a class="past-partner" href="https://www.ryanair.com/" target="_blank" rel="noopener" title="Ryanair"><img src="../assets/colaboradores/pasados/ryanair.svg" alt="Ryanair" width="127" height="15" loading="lazy"></a></li>
+      </ul>
+    </section>
+
+    <!-- CONFERENCIAS AMIGAS -->
+    <section class="section" id="conferencias">
+      <h2 class="section__title"><span class="brace">{</span>Partner conferences<span class="brace">}</span></h2>
+      <ul class="confs">
+        <li><a class="conf" href="https://commit-conf.com/" target="_blank" rel="noopener" title="Commit Conf"><img src="../assets/conferencias/commit-conf.svg" alt="Commit Conf" width="301" height="66" loading="lazy"></a></li>
+        <li><a class="conf" href="https://t3chfest.es/" target="_blank" rel="noopener" title="T3chFest"><img src="../assets/conferencias/t3chfest.svg" alt="T3chFest" width="607" height="104" loading="lazy"></a></li>
+        <li><a class="conf" href="https://www.codemotion.com/" target="_blank" rel="noopener" title="Codemotion"><img src="../assets/conferencias/codemotion.svg" alt="Codemotion" width="190" height="38" loading="lazy"></a></li>
+      </ul>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="cta__inner">
+        <h2>Got something to share?</h2>
+        <p>A talk, a workshop, an activity or something that hasn't been named yet. Although we're called <em>Software Crafters</em>, we're open to anything: if you fancy sharing it, there's a place for it here.</p>
+        <a class="button" href="https://go.asturiascrafters.com/c4t" target="_blank" rel="noopener">Suggest your idea</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <button class="footer__logo-button" type="button" aria-label="Asturias Software Crafters: say hello">
+      <img src="../assets/logo-horizontal.png" alt="" class="footer__logo" width="730" height="245">
+    </button>
+    <a class="footer__mail" href="mailto:asturiascrafters@gmail.com" title="asturiascrafters@gmail.com"><span aria-hidden="true">✉️</span> Drop us a line</a>
+    <div class="footer__lang"><nav class="lang" aria-label="Language"><a href="../" lang="es" hreflang="es">ES</a><a href="./" lang="en" aria-current="page">EN</a></nav></div>
+    <p><a class="footer__stats" href="https://librecounter.org/asturiascrafters.com/show" target="_blank" rel="noopener">{ASC} © <span id="year">2026</span></a></p>
+    <!-- Estadísticas de visitas (LibreCounter: sin cookies). Ver en https://librecounter.org/asturiascrafters.com/show -->
+    <img class="counter" src="https://librecounter.org/counter.svg" referrerpolicy="unsafe-url" width="0" height="0" alt="">
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      const wave = document.querySelector('.wave');
+      const doWave = () => {
+        wave.classList.remove('is-waving');
+        void wave.offsetWidth; // reinicia la animación
+        wave.classList.add('is-waving');
+      };
+      wave.addEventListener('click', doWave);
+      wave.addEventListener('animationend', () => wave.classList.remove('is-waving'));
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(doWave, 600);
+
+      // Confeti al pulsar el logo (ligero: un solo canvas reutilizado, sin bordes ni save/restore)
+      const confeti = (() => {
+        const colores = ['#0a66ff', '#ffd60a', '#ffffff', '#3d7ee0', '#ffe666'];
+        let canvas = null, ctx = null, piezas = [], activo = false, fin = 0;
+        const preparar = () => {
+          if (canvas) return;
+          canvas = document.createElement('canvas');
+          canvas.className = 'confeti';
+          document.body.appendChild(canvas);
+          ctx = canvas.getContext('2d');
+        };
+        const ajustar = () => {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2); // limitar resolución en móviles
+          canvas.width = Math.round(innerWidth * dpr);
+          canvas.height = Math.round(innerHeight * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          return dpr;
+        };
+        const limpiar = () => {
+          activo = false; piezas = [];
+          if (canvas) { canvas.remove(); canvas = null; ctx = null; }
+        };
+        const paso = (t) => {
+          if (!activo) return;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, innerWidth, innerHeight);
+          const restante = fin - t;
+          ctx.globalAlpha = Math.max(0, Math.min(1, restante / 800));
+          for (const p of piezas) {
+            p.vy += .25; p.vx *= .985;
+            p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+            const c = Math.cos(p.rot), s = Math.sin(p.rot);
+            ctx.setTransform(c * dpr, s * dpr, -s * dpr, c * dpr, p.x * dpr, p.y * dpr);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          }
+          if (restante > 0) requestAnimationFrame(paso); else limpiar();
+        };
+        return (origen) => {
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          preparar(); ajustar();
+          const r = origen.getBoundingClientRect();
+          const x0 = r.left + r.width / 2, y0 = r.top + r.height / 2;
+          const cuantas = innerWidth < 640 ? 70 : 120;
+          for (let i = 0; i < cuantas; i++) {
+            const ang = Math.random() * Math.PI * 2, vel = 4 + Math.random() * 8;
+            piezas.push({
+              x: x0, y: y0,
+              vx: Math.cos(ang) * vel + 2.5, vy: Math.sin(ang) * vel - 6,
+              w: 6 + Math.random() * 6, h: 8 + Math.random() * 8,
+              rot: Math.random() * Math.PI, vr: (Math.random() - .5) * .3,
+              color: colores[(Math.random() * colores.length) | 0],
+            });
+          }
+          if (piezas.length > 240) piezas = piezas.slice(-240); // tope si se pulsa muchas veces
+          fin = performance.now() + 2400;
+          if (!activo) { activo = true; requestAnimationFrame(paso); }
+          clearTimeout(confeti.t); confeti.t = setTimeout(limpiar, 3000); // por si la pestaña pausa la animación
+        };
+      })();
+      const boton = document.querySelector('.badge__button');
+      boton.addEventListener('click', () => confeti(boton));
+
+      // Bicho que saluda al pulsar el logo del pie
+      const logoPie = document.querySelector('.footer__logo-button');
+      logoPie.addEventListener('click', () => {
+        const bicho = document.querySelector('.bicho'); // está después del pie: se busca al pulsar
+        clearTimeout(bicho._t); clearTimeout(bicho._t2);
+        bicho.hidden = false; // oculto en el HTML por si el CSS no carga o está en caché antigua
+        requestAnimationFrame(() => requestAnimationFrame(() => bicho.classList.add('is-visible')));
+        bicho._t = setTimeout(() => {
+          bicho.classList.remove('is-visible');
+          bicho._t2 = setTimeout(() => { bicho.hidden = true; }, 600);
+        }, 3000);
+      });
+
+      // Próximo evento: se oculta solo cuando ya ha terminado (por si la Action aún no ha pasado)
+      const proximo = document.getElementById('proximo');
+      const quitarProximo = () => {
+        if (proximo && proximo.isConnected) proximo.remove();
+      };
+      if (!proximo) quitarProximo();
+      else {
+        const queda = Date.parse(proximo.dataset.fin) - Date.now();
+        if (!(queda > 0)) quitarProximo();             // ya terminó (o fecha inválida)
+        else if (queda < 2 ** 31 - 1) setTimeout(quitarProximo, queda); // termina con la página abierta
+      }
+
+      // Menú móvil
+      const mnav = document.querySelector('.mnav');
+      const mnavBoton = mnav.querySelector('.mnav__toggle');
+      const cerrarMenu = () => {
+        mnav.classList.remove('is-open');
+        mnavBoton.setAttribute('aria-expanded', 'false');
+        mnavBoton.setAttribute('aria-label', 'Open menu');
+      };
+      mnavBoton.addEventListener('click', () => {
+        const abierto = mnav.classList.toggle('is-open');
+        mnavBoton.setAttribute('aria-expanded', String(abierto));
+        mnavBoton.setAttribute('aria-label', abierto ? 'Close menu' : 'Open menu');
+      });
+      mnav.querySelectorAll('.mnav__lista a').forEach(a => a.addEventListener('click', cerrarMenu));
+      document.addEventListener('click', (e) => { if (!mnav.contains(e.target)) cerrarMenu(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarMenu(); });
+
+      // Banner móvil: se oculta a los 10 segundos
+      const ticker = document.querySelector('.ticker');
+      setTimeout(() => {
+        ticker.classList.add('is-hidden');
+        ticker.setAttribute('aria-hidden', 'true');
+        ticker.tabIndex = -1;
+      }, 10000);
+    </script>
+  </footer>
+
+  <!-- Easter egg: bicho azul que saluda al pulsar el logo del pie -->
+  <div class="bicho" aria-hidden="true" hidden>
+    <svg viewBox="0 0 220 200" width="220" height="200">
+      <!-- antena: el acento amarillo del logo -->
+      <path d="M100 40 L112 18" stroke="#ffd60a" stroke-width="9" stroke-linecap="round"/>
+      <!-- brazo que saluda -->
+      <g class="bicho__brazo">
+        <path d="M168 120 Q192 96 196 70" stroke="#0a66ff" stroke-width="18" stroke-linecap="round" fill="none"/>
+        <circle cx="196" cy="66" r="13" fill="#ffd60a"/>
+      </g>
+      <!-- brazo quieto -->
+      <path d="M52 132 Q34 146 30 168" stroke="#0a66ff" stroke-width="18" stroke-linecap="round" fill="none"/>
+      <circle cx="30" cy="172" r="12" fill="#ffd60a"/>
+      <!-- cuerpo -->
+      <path d="M110 44 C160 44 178 88 178 136 L178 200 L42 200 L42 136 C42 88 60 44 110 44 Z" fill="#0a66ff" stroke="#fff" stroke-width="5"/>
+      <ellipse cx="110" cy="160" rx="42" ry="34" fill="#3d7ee0"/>
+      <!-- ojos -->
+      <g class="bicho__ojos">
+        <ellipse cx="88" cy="100" rx="15" ry="18" fill="#fff"/>
+        <ellipse cx="132" cy="100" rx="15" ry="18" fill="#fff"/>
+        <circle cx="91" cy="104" r="8" fill="#12151c"/>
+        <circle cx="135" cy="104" r="8" fill="#12151c"/>
+        <circle cx="94" cy="100" r="3" fill="#fff"/>
+        <circle cx="138" cy="100" r="3" fill="#fff"/>
+      </g>
+      <!-- mofletes y sonrisa -->
+      <circle cx="72" cy="126" r="7" fill="#ffd60a" opacity=".55"/>
+      <circle cx="148" cy="126" r="7" fill="#ffd60a" opacity=".55"/>
+      <path d="M96 128 Q110 142 124 128" stroke="#12151c" stroke-width="5" stroke-linecap="round" fill="none"/>
+    </svg>
+    <span class="bicho__bocadillo">Hello! 👋</span>
+  </div>
+
+</body>
+</html>
