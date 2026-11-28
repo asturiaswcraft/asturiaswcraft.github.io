@@ -313,7 +313,7 @@ section[id] { scroll-margin-top: 12px; }
 .tag--taller { background: var(--tag-taller-bg); color: var(--tag-taller-fg); }
 
 /* Nota pequeña bajo la misión (idioma de los eventos) */
-.band__nota { margin: 12px 0 0; font-size: 14px; font-style: italic; color: rgba(255, 255, 255, .78); }
+.band__nota { margin: 10px 0 0; font-size: 12px; font-style: italic; color: rgba(255, 255, 255, .78); }
 .facts {
   position: relative;
   list-style: none;
@@ -1126,7 +1126,7 @@ section[id] { scroll-margin-top: 12px; }
   .band { padding-top: 20px; padding-bottom: 20px; }
   .band__title { font-size: 34px; }
   .band__subtitle { margin: 8px 0 0; font-size: 16px; }
-  .band__nota { margin-top: 8px; font-size: 12px; }
+  .band__nota { margin-top: 6px; font-size: 11px; }
   .facts { margin-top: 18px; gap: 8px; font-size: 16px; }
 
   /* Secciones */

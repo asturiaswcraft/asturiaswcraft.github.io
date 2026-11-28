@@ -59,6 +59,7 @@ INICIO = [
     ('aria-label="Saludar"', 'aria-label="Say hello"'),
     ("Nuestra misión es generar un punto de encuentro, en el formato que sea, para aprender y estar en comunidad alrededor de la tecnología.",
      "Our mission is to create a meeting place, in whatever format, to learn and build a community centred around technology."),
+    ("Gijón/Oviedo · Asturias</li>", "Gijón/Oviedo · Asturias, Spain</li>"),
     ("Un viernes al mes", "One Friday a month"),
     ("De septiembre a junio", "From September to June"),
     ('aria-label="Secciones"', 'aria-label="Sections"'),
