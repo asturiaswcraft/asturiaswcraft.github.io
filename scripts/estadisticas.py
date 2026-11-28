@@ -45,7 +45,7 @@ PONENTES: list[str] = [
 PONENTES_SIN_CARTEL = 1
 
 # Seguidores de redes sin dato público: actualizar a mano de vez en cuando
-MANUALES = {"linkedin": 535, "x": 188}
+MANUALES = {"linkedin": 536, "x": 188}
 
 # Inscripciones corregidas a mano cuando Saraos se queda corto (p. ej. gente apuntada en
 # otra lista). Se usan en lugar del dato de Saraos para ese evento.
@@ -228,12 +228,12 @@ def pagina(d: dict, redes: dict[str, int | None], css_v: str) -> str:
       <h2 class="stats__sub">Inscripciones de media por temporada</h2>
       <ul class="bars">
 {barras}      </ul>
+      <p class="stats__nota">Datos de <a href="{BASE}{COMUNIDAD}" target="_blank" rel="noopener">Saraos.tech</a>, actualizados el {hoy.day} {MESES_CORTOS[hoy.month - 1]} {hoy.year}. Las inscripciones son quienes se apuntan al evento, no quienes acaban viniendo. No cuentan los eventos con inscripción fuera de Saraos.</p>
 
       <h2 class="stats__sub">En redes <small>{fmt(total_redes)} en total</small></h2>
       <ul class="redes-stats">
 {redes_li}      </ul>
 
-      <p class="stats__nota">Datos de <a href="{BASE}{COMUNIDAD}" target="_blank" rel="noopener">Saraos</a>, actualizados el {hoy.day} {MESES_CORTOS[hoy.month - 1]} {hoy.year}. Las inscripciones son quienes se apuntan al evento, no quienes acaban viniendo. No cuentan los eventos con inscripción fuera de Saraos.</p>
     </section>
 
 {gracias()}  </main>

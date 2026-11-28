@@ -1312,7 +1312,13 @@ section[id] { scroll-margin-top: 12px; }
   border-radius: 999px; background: var(--yellow); color: var(--ink);
   font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: .04em;
 }
-.bar--actual .bar__fill { background: repeating-linear-gradient(-45deg, var(--blue) 0 10px, #3d86ff 10px 20px); }
+.bar--actual .bar__fill {
+  background: repeating-linear-gradient(-45deg, var(--blue) 0 10px, #3d86ff 10px 20px);
+  background-size: 28.28px 28.28px;          /* un ciclo de las rayas a 45° */
+  animation: barra-en-curso 1.6s linear infinite;
+}
+@keyframes barra-en-curso { to { background-position: 28.28px 0; } }
+@media (prefers-reduced-motion: reduce) { .bar--actual .bar__fill { animation: none; } }
 .bar__track { height: 22px; background: var(--card); border: 2px solid var(--line); border-radius: 999px; overflow: hidden; }
 .bar__fill { display: block; height: 100%; background: var(--blue); border-radius: 999px; }
 .bar__value { font-size: 20px; font-weight: 900; }
@@ -1343,11 +1349,14 @@ section[id] { scroll-margin-top: 12px; }
 .red-stat--telegram .red-stat__marca { color: #229ed9; }
 .red-stat--bluesky .red-stat__marca { color: #0085ff; }
 .red-stat--saraos .red-stat__marca { opacity: .16; }
-.stats__nota { margin: 32px 0 0; font-size: 14px; color: var(--muted); font-style: italic; }
+.stats__nota { margin: 14px 0 0; font-size: 14px; color: var(--muted); font-style: italic; }
 .stats__nota a { color: var(--blue); font-weight: 800; }
 @media (max-width: 760px) {
   .stats__grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .redes-stats { grid-template-columns: repeat(3, 1fr); }
+  /* Móvil: LinkedIn (la que más seguidores tiene) a todo el ancho, luego de dos en dos */
+  .redes-stats { grid-template-columns: repeat(2, 1fr); }
+  .red-stat--linkedin { grid-column: 1 / -1; }
+  .red-stat--linkedin .red-stat__num { font-size: 36px; }
   .bar { grid-template-columns: 76px 1fr 44px; gap: 10px; }
   .bar__actual { padding: 1px 6px; font-size: 10px; letter-spacing: .02em; }
   .bar__value small { display: none; }

@@ -70,7 +70,6 @@ INICIO = [
     ('>Eventos</a>', '>Events</a>'),
     ('>Equipo</a>', '>Team</a>'),
     ('>Colaboradores</a>', '>Partners</a>'),
-    ('>Conferencias</a>', '>Conferences</a>'),
     (">Propón tu idea<", ">Suggest your idea<"),
     ('Apúntate en <span class="saraos-logo">', 'Sign up on <span class="saraos-logo">'),
     ("Qué hacemos<span", "What we do<span"),
