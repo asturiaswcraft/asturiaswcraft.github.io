@@ -98,4 +98,5 @@ El script avisa si alguna traducción ya no encuentra su texto. La Action semana
 final, así que eventos, carteles y estadísticas llegan solos a la versión inglesa.
 
 El selector ES/EN (`scripts/idiomas.py`) está en la barra de arriba de las subpáginas y, en la
-portada, en el pie (escritorio) y como última opción del menú (móvil).
+portada, abajo a la derecha de la cabecera (escritorio) y como última opción del menú, con
+banderas (móvil).

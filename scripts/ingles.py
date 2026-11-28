@@ -335,7 +335,8 @@ def rutas(t: str, pagina: str) -> str:
     _, _, ruta_es, ruta_en = PAGINAS[pagina]
     for atributo in ('<link rel="canonical" href="', '<meta property="og:url" content="'):
         t = t.replace(f"{atributo}{DOMINIO}{ruta_es}\"", f"{atributo}{DOMINIO}{ruta_en}\"")
-    return re.sub(r'<nav class="lang" aria-label="Idioma">.*?</nav>', selector(pagina, "en"), t)
+    return re.sub(r'<nav class="lang( lang--banderas)?" aria-label="Idioma">.*?</nav>',
+                  lambda m: selector(pagina, "en", banderas=bool(m[1])), t)
 
 
 def traducir(t: str, pagina: str) -> tuple[str, list[str]]:

@@ -22,18 +22,24 @@ def _enlace_local(fichero: str) -> str:
     return "./" if fichero == "index.html" else fichero
 
 
-def selector(pagina: str, idioma: str = "es") -> str:
-    """Pastilla ES | EN. En castellano enlaza a en/…; en inglés, a ../…"""
+def selector(pagina: str, idioma: str = "es", banderas: bool = False) -> str:
+    """Pastilla ES | EN. En castellano enlaza a en/…; en inglés, a ../…
+
+    Con banderas=True muestra 🇪🇸 / 🇬🇧 en vez de las letras (menú móvil de la portada)."""
+    txt_es, txt_en = ("🇪🇸", "🇬🇧") if banderas else ("ES", "EN")
+    extra_es = ' aria-label="Español" title="Español"' if banderas else ""
+    extra_en = ' aria-label="English" title="English"' if banderas else ""
     es, en, _, _ = PAGINAS[pagina]
     if idioma == "es":
-        a_es = f'<a href="{_enlace_local(es)}" lang="es" aria-current="page">ES</a>'
-        a_en = f'<a href="en/{"" if en == "index.html" else en}" lang="en" hreflang="en">EN</a>'
+        a_es = f'<a href="{_enlace_local(es)}" lang="es" aria-current="page"{extra_es}>{txt_es}</a>'
+        a_en = f'<a href="en/{"" if en == "index.html" else en}" lang="en" hreflang="en"{extra_en}>{txt_en}</a>'
         etiqueta = "Idioma"
     else:
-        a_es = f'<a href="../{"" if es == "index.html" else es}" lang="es" hreflang="es">ES</a>'
-        a_en = f'<a href="{_enlace_local(en)}" lang="en" aria-current="page">EN</a>'
+        a_es = f'<a href="../{"" if es == "index.html" else es}" lang="es" hreflang="es"{extra_es}>{txt_es}</a>'
+        a_en = f'<a href="{_enlace_local(en)}" lang="en" aria-current="page"{extra_en}>{txt_en}</a>'
         etiqueta = "Language"
-    return f'<nav class="lang" aria-label="{etiqueta}">{a_es}{a_en}</nav>'
+    clase = "lang lang--banderas" if banderas else "lang"
+    return f'<nav class="{clase}" aria-label="{etiqueta}">{a_es}{a_en}</nav>'
 
 
 def alternativos(pagina: str) -> str:
