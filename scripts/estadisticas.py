@@ -150,6 +150,7 @@ def calcular(eventos: list[dict]) -> dict:
         "ponentes": len(set(PONENTES)) + PONENTES_SIN_CARTEL,
         "patrocinados": sum(1 for f in filas if f["slug"] not in SIN_PATROCINIO),
         "asc": [f for f in filas if f["slug"] in ASC_EVENT],
+        "serie": [(temporada(f["inicio"])[0], f) for f in validas],
     }
 
 
@@ -163,6 +164,62 @@ def marca_de_agua(red: str) -> str:
         return ""
     svg = re.sub(r' width="\d+" height="\d+"', "", m.group(1))
     return f'<span class="red-stat__marca" aria-hidden="true">{svg}</span>'
+
+
+def grafica(d: dict) -> str:
+    """Columnas de inscripciones por evento, agrupadas por temporada, con la media y el récord."""
+    e = html.escape
+    tope = max(f["inscritos"] for _, f in d["serie"])
+    paso = 20 if tope > 40 else 10
+    ymax = -(-tope // paso) * paso
+    pct = lambda v: f"{v / ymax * 100:.2f}%"  # noqa: E731
+    rejilla = "".join(f'<span class="evchart__grid" style="bottom: {pct(v)}"><span>{v}</span></span>'
+                      for v in range(0, ymax + 1, paso))
+    grupos: dict[int, list[dict]] = defaultdict(list)
+    for n, f in d["serie"]:
+        grupos[n].append(f)
+    rec = d["record"]["slug"]
+    cols = []
+    for n, fs in sorted(grupos.items()):
+        barras = "".join(
+            f'<span class="evchart__col{" evchart__col--record" if f["slug"] == rec else ""}" tabindex="0" '
+            f'style="height: {pct(f["inscritos"])}" '
+            f'aria-label="{e(f["titulo"])}, {f["inicio"].day} {MESES_CORTOS[f["inicio"].month - 1]} {f["inicio"].year}: {f["inscritos"]}" '
+            f'data-t="{e(f["titulo"])}" data-f="{f["inicio"].day} {MESES_CORTOS[f["inicio"].month - 1]} {f["inicio"].year}" '
+            f'data-n="{f["inscritos"]}">'
+            + (f'<b class="evchart__rec">{f["inscritos"]}</b>' if f["slug"] == rec else "") + '</span>'
+            for f in fs)
+        cols.append(f'<div class="evchart__temp" style="flex: {len(fs)}"><div class="evchart__cols">{barras}</div>'
+                    f'<span class="evchart__lbl"><span class="llave" aria-hidden="true"><i class="llave__ext"></i><i class="llave__linea"></i>'
+                    f'<i class="llave__pico"></i><i class="llave__linea"></i><i class="llave__ext llave__ext--d"></i></span>T{n}</span></div>')
+    return (f'      <figure class="evchart">\n'
+            f'        <div class="evchart__plot">{rejilla}'
+            f'<span class="evchart__media" style="bottom: {pct(d["media"])}"><span>Media: {d["media"]} personas</span></span>'
+            f'<div class="evchart__temps">{"".join(cols)}</div></div>\n'
+            f'      </figure>\n')
+
+
+COLORES_CIUDAD = {"Gijón": "var(--blue)", "Oviedo": "var(--yellow)"}
+
+
+def donut(d: dict) -> str:
+    """Reparto de eventos por ciudad: anillo con conic-gradient y leyenda con cifras."""
+    e = html.escape
+    total = sum(k for _, k in d["ciudades"])
+    tramos, leyenda, acum = [], [], 0.0
+    for ciudad, k in d["ciudades"]:
+        color = COLORES_CIUDAD.get(ciudad, "var(--muted)")
+        ini, fin = acum, acum + k / total * 360
+        tramos.append(f"{color} {ini + .8:.1f}deg {fin - .8:.1f}deg, var(--card) {fin - .8:.1f}deg {fin + .8:.1f}deg")
+        acum = fin
+        leyenda.append(f'<li><span class="donut__punto" style="background: {color}"></span>'
+                       f'<strong>{e(ciudad)}</strong><span class="donut__cifra">{k}<small> · {round(k / total * 100)}%</small></span></li>')
+    return (f'      <figure class="donut">\n'
+            f'        <div class="donut__anillo" role="img" aria-label="{", ".join(f"{e(c)} {k}" for c, k in d["ciudades"])}" '
+            f'style="background: conic-gradient(var(--card) 0deg .8deg, {", ".join(tramos)})">'
+            f'<span class="donut__centro">{total}<small>eventos</small></span></div>\n'
+            f'        <ul class="donut__leyenda">{"".join(leyenda)}</ul>\n'
+            f'      </figure>\n')
 
 
 def fmt(n: int | None) -> str:
@@ -225,10 +282,14 @@ def pagina(d: dict, redes: dict[str, int | None], css_v: str) -> str:
       <ul class="stats__grid">
 {cifra(fmt(d["eventos"]), "eventos celebrados", ciudades)}{cifra(fmt(len(d["temporadas"])), "temporadas", f"desde {desde}")}{cifra(fmt(d["ponentes"]), "ponentes", "han subido a contar algo")}{cifra(fmt(d["media"]), "personas inscritas de media", "por evento", " stat--destacado")}{cifra(fmt(d["patrocinados"]), "eventos patrocinados", f"de {d['eventos']}, con apoyo de empresas e instituciones")}{cifra(fmt(len(d["asc"])), "eventos ASC", "sin ponente: lean coffee, lightning talks, open space…", " stat--asc")}{cifra(fmt(d["personas"]), "personas distintas", "se han apuntado alguna vez")}{cifra(fmt(rec["inscritos"]), "récord de inscripciones", f"{e(rec['titulo'])} ({rec_fecha})")}      </ul>
 
-      <h2 class="stats__sub">Inscripciones de media por temporada</h2>
+      <h2 class="stats__sub">Inscripciones de media</h2>
       <ul class="bars">
 {barras}      </ul>
-      <p class="stats__nota">Datos de <a href="{BASE}{COMUNIDAD}" target="_blank" rel="noopener">Saraos.tech</a>, actualizados el {hoy.day} {MESES_CORTOS[hoy.month - 1]} {hoy.year}. Las inscripciones son quienes se apuntan al evento, no quienes acaban viniendo. No cuentan los eventos con inscripción fuera de Saraos.</p>
+
+      <h2 class="stats__sub">Inscripciones por evento</h2>
+{grafica(d)}
+      <h2 class="stats__sub">Eventos por ciudad</h2>
+{donut(d)}      <p class="stats__nota">Datos de <a href="{BASE}{COMUNIDAD}" target="_blank" rel="noopener">Saraos.tech</a>, actualizados el {hoy.day} {MESES_CORTOS[hoy.month - 1]} {hoy.year}. Las inscripciones son quienes se apuntan al evento, no quienes acaban viniendo. No cuentan los eventos con inscripción fuera de Saraos.</p>
 
       <h2 class="stats__sub">En redes <small>{fmt(total_redes)} en total</small></h2>
       <ul class="redes-stats">

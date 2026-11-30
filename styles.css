@@ -1436,3 +1436,75 @@ section[id] { scroll-margin-top: 12px; }
   .archive__select option { color: var(--ink); }
   .archive__select:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
 }
+
+/* Stats: gráfica de inscripciones por evento */
+.evchart { margin: 0; padding: 22px 18px 12px 46px; background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); }
+.evchart__plot { position: relative; height: 240px; margin-bottom: 36px; }
+.evchart__grid { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); }
+.evchart__grid span { position: absolute; right: calc(100% + 8px); top: -9px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.evchart__media { position: absolute; left: 0; right: 0; z-index: 2; border-top: 2px dashed var(--ink); pointer-events: none; }
+.evchart__media span { position: absolute; left: 0; bottom: 4px; padding: 1px 8px; font-size: 12px; font-weight: 800; font-style: italic; background: var(--card); border-radius: 999px; }
+.evchart__temps { position: absolute; inset: 0; display: flex; gap: 14px; }
+.evchart__temp { position: relative; min-width: 0; }
+.evchart__cols { height: 100%; display: flex; align-items: flex-end; gap: 3px; }
+.evchart__lbl { position: absolute; left: 0; right: 0; top: calc(100% + 4px); text-align: center; font-size: 13px; font-weight: 900; }
+.llave { display: flex; height: 12px; margin-bottom: 1px; }
+.llave i { display: block; height: 12px; background-repeat: no-repeat; }
+.llave__linea { flex: 1; background: linear-gradient(transparent 5px, var(--ink) 5px, var(--ink) 7px, transparent 7px); }
+.llave__ext { width: 8px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M1 0Q1 6 8 6' fill='none' stroke='%2312151c' stroke-width='2'/%3E%3C/svg%3E"); }
+.llave__ext--d { transform: scaleX(-1); }
+.llave__pico { width: 16px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12'%3E%3Cpath d='M0 6Q8 6 8 12Q8 6 16 6' fill='none' stroke='%2312151c' stroke-width='2'/%3E%3C/svg%3E"); }
+.evchart__col { position: relative; flex: 1; min-width: 0; max-width: 34px; background: var(--blue); border-radius: 4px 4px 0 0; cursor: default; outline: none; transition: background .15s; }
+.evchart__col:hover, .evchart__col:focus { background: var(--blue-ink); }
+.evchart__col--record { background: var(--yellow); box-shadow: inset 0 0 0 2px var(--ink); }
+.evchart__col--record:hover, .evchart__col--record:focus { background: #f5c400; }
+.evchart__rec { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); font-size: 13px; font-weight: 900; }
+.evchart__col::after {
+  content: attr(data-t) "\A" attr(data-f) " · " attr(data-n) " inscritos";
+  position: absolute; z-index: 5; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: 220px; padding: 8px 10px; white-space: pre-line; text-align: left;
+  font-size: 13px; font-weight: 700; line-height: 1.35; color: #fff; background: var(--ink); border-radius: 10px;
+  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .12s;
+}
+.evchart__col:lang(en)::after { content: attr(data-t) "\A" attr(data-f) " · " attr(data-n) " registrations"; }
+.evchart__col:hover::after, .evchart__col:focus::after { opacity: 1; visibility: visible; }
+.evchart__temp:first-child .evchart__col::after { left: 0; transform: none; }
+.evchart__temp:last-child .evchart__col::after { left: auto; right: 0; transform: none; }
+@media (max-width: 640px) {
+  .evchart { padding: 18px 10px 4px 30px; }
+  .evchart__plot { height: 190px; margin-bottom: 32px; }
+  .evchart__grid span { right: calc(100% + 5px); font-size: 11px; }
+  .evchart__media span { padding: 0 4px; font-size: 11px; }
+  .evchart__temps { gap: 6px; }
+  .evchart__cols { gap: 2px; }
+  .evchart__col { border-radius: 3px 3px 0 0; }
+  .evchart__col--record { box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .evchart__rec { font-size: 12px; }
+  .evchart__lbl { font-size: 12px; }
+  .llave i { height: 10px; }
+  .llave { height: 10px; }
+  .llave__ext { width: 5px; background-size: 5px 10px; }
+  .llave__pico { width: 10px; background-size: 10px 10px; }
+  .llave__linea { background: linear-gradient(transparent 4px, var(--ink) 4px, var(--ink) 6px, transparent 6px); }
+  .evchart__col::after { max-width: 170px; font-size: 12px; }
+}
+
+/* Stats: donut de eventos por ciudad */
+.donut { margin: 0; padding: 24px; display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap;
+  background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); }
+.donut__anillo { position: relative; width: 200px; aspect-ratio: 1; border-radius: 50%; flex: none; }
+.donut__anillo::before { content: ""; position: absolute; inset: 30px; border-radius: 50%; background: var(--card); }
+.donut__centro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 40px; font-weight: 900; line-height: 1; }
+.donut__centro small { margin-top: 4px; font-size: 14px; font-weight: 700; color: var(--muted); }
+.donut__leyenda { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; min-width: 200px; }
+.donut__leyenda li { display: grid; grid-template-columns: 16px 1fr auto; align-items: center; gap: 12px; font-size: 18px; }
+.donut__punto { width: 16px; height: 16px; border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+.donut__cifra { font-size: 22px; font-weight: 900; }
+.donut__cifra small { font-size: 14px; font-weight: 700; color: var(--muted); }
+@media (max-width: 640px) {
+  .donut { padding: 20px 16px; gap: 22px; }
+  .donut__anillo { width: 170px; }
+  .donut__anillo::before { inset: 26px; }
+  .donut__leyenda { width: 100%; min-width: 0; }
+}
