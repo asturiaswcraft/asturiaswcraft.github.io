@@ -601,6 +601,9 @@ section[id] { scroll-margin-top: 12px; }
   font-size: 38px;
 }
 .person__name { font-weight: 800; font-size: 16px; line-height: 1.3; }
+.person__cargo { margin-top: -4px; font-size: 13px; font-weight: 800; line-height: 1.3; color: var(--blue); }
+.person__cargo abbr { text-decoration: none; }
+.person__cargo small { display: block; font-size: 12px; font-weight: 600; font-style: italic; color: var(--muted); }
 .person__icons { display: flex; gap: 8px; justify-content: center; }
 .person__icon {
   width: 30px; height: 30px;
