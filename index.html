@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800;6..12,900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2026-12-11a">
+  <link rel="stylesheet" href="styles.css?v=2026-12-11d">
 </head>
 <body>
 
@@ -115,6 +115,23 @@
         </div>
       </article>
     </section>
+    <template id="proximo-teaser">
+      <section class="section next-event next-event--teaser" id="proximo">
+        <h2 class="section__title"><span class="brace">{</span>Próximo evento<span class="brace">}</span></h2>
+        <article class="next-event__card">
+          <div class="next-event__poster teaser__poster">
+            <div class="teaser__falso" aria-hidden="true"><strong>{ASC} - enero</strong><span></span><span></span><span></span><i></i></div>
+            <span class="teaser__sello"><span aria-hidden="true">🤫</span> Detalles muy pronto</span>
+          </div>
+          <div class="next-event__body">
+            <h3 class="next-event__title"><span class="teaser__borroso" aria-hidden="true">Una charla que no te puedes perder</span><span class="visually-hidden">Detalles muy pronto</span></h3>
+            <p class="next-event__info"><span aria-hidden="true">📆</span><span><span class="teaser__mes">Enero de 2027</span><small>Viernes por confirmar</small></span></p>
+            <p class="next-event__info"><span aria-hidden="true">📍</span><span><span class="teaser__borroso" aria-hidden="true">Gijón u Oviedo, Asturias</span><span class="visually-hidden">Lugar por confirmar</span></span></p>
+            <a class="button" href="https://saraos.tech/@asturias-software-crafters" target="_blank" rel="noopener">Síguenos en <span class="saraos-logo"><span aria-hidden="true">💃</span>saraos.tech</span></a>
+          </div>
+        </article>
+      </section>
+    </template>
     <!-- PROXIMO:FIN -->
 
     <!-- QUÉ HACEMOS -->
@@ -426,13 +443,16 @@
         }, 3000);
       });
 
-      // Próximo evento: se oculta solo cuando ya ha terminado (por si la Action aún no ha pasado)
-      const proximo = document.getElementById('proximo');
+      // Próximo evento: cuando ya ha terminado (y la Action aún no ha pasado) se cambia por el
+      // aviso difuminado del mes siguiente que viene en <template id="proximo-teaser">
+      const proximo = document.querySelector('#proximo:not(.next-event--teaser)');
       const quitarProximo = () => {
-        if (proximo && proximo.isConnected) proximo.remove();
+        if (!proximo || !proximo.isConnected) return;
+        const teaser = document.getElementById('proximo-teaser');
+        if (teaser) proximo.replaceWith(teaser.content.cloneNode(true));
+        else proximo.remove();
       };
-      if (!proximo) quitarProximo();
-      else {
+      if (proximo) {
         const queda = Date.parse(proximo.dataset.fin) - Date.now();
         if (!(queda > 0)) quitarProximo();             // ya terminó (o fecha inválida)
         else if (queda < 2 ** 31 - 1) setTimeout(quitarProximo, queda); // termina con la página abierta

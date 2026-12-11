@@ -99,10 +99,17 @@ def seguidores_bluesky() -> int:
     return int(datos["followersCount"])
 
 
+EVENTOS_WIKI = "https://eventos.wiki/organizations/asturias-software-crafters"
+
+
+def seguidores_eventoswiki() -> int:
+    return int(re.search(r">\s*([\d.]+)\s*seguidor", texto(EVENTOS_WIKI + "/events")).group(1).replace(".", ""))
+
+
 def leer_redes() -> dict[str, int | None]:
     redes: dict[str, int | None] = {}
     for red, leer in (("saraos", seguidores_saraos), ("telegram", seguidores_telegram),
-                      ("bluesky", seguidores_bluesky)):
+                      ("bluesky", seguidores_bluesky), ("eventoswiki", seguidores_eventoswiki)):
         try:
             redes[red] = leer()
         except Exception as exc:  # una red caída no debe impedir generar la página
@@ -161,6 +168,7 @@ ENLACES_REDES = {
     "saraos": f"{BASE}{COMUNIDAD}",
     "telegram": "https://t.me/+F_0R2L0OowljMGY0",
     "bluesky": "https://bsky.app/profile/asturiascrafters.com",
+    "eventoswiki": EVENTOS_WIKI + "/events",
 }
 
 
@@ -168,6 +176,8 @@ def marca_de_agua(red: str) -> str:
     """Logo de la red como marca de agua: los mismos iconos que la sección Enlaces de la portada."""
     if red == "saraos":
         return '<span class="red-stat__marca" aria-hidden="true">💃</span>'
+    if red == "eventoswiki":
+        return '<span class="red-stat__marca" aria-hidden="true">📅</span>'
     portada = (RAIZ / "index.html").read_text(encoding="utf-8")
     m = re.search(rf'link__emoji--{red}" aria-hidden="true">(<svg.*?</svg>)', portada)
     if not m:
@@ -261,7 +271,7 @@ def pagina(d: dict, redes: dict[str, int | None], css_v: str) -> str:
         f'        <li class="red-stat red-stat--{clave}">{marca_de_agua(clave)}<span class="red-stat__num">{fmt(redes.get(clave))}</span>'
         f'<a class="red-stat__txt" href="{ENLACES_REDES[clave]}" target="_blank" rel="noopener">{nombre}</a></li>\n'
         for clave, nombre in (("linkedin", "LinkedIn"), ("x", "X"), ("saraos", "Saraos"),
-                              ("telegram", "Telegram"), ("bluesky", "Bluesky")))
+                              ("telegram", "Telegram"), ("bluesky", "Bluesky"), ("eventoswiki", "eventos.wiki")))
     hoy = datetime.now(MADRID)
     return f'''<!doctype html>
 <html lang="es">

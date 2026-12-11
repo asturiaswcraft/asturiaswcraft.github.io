@@ -7,7 +7,8 @@
 - Reescribe el bloque entre <!-- EVENTOS:INICIO --> y <!-- EVENTOS:FIN -->
   con los eventos ya celebrados.
 - Si hay un evento próximo, rellena el bloque entre <!-- PROXIMO:INICIO -->
-  y <!-- PROXIMO:FIN --> con su sección; si no, lo deja vacío.
+  y <!-- PROXIMO:FIN --> con su sección (y un <template> con el aviso del mes siguiente, que la
+  portada muestra sola cuando termina); si no, pone ese aviso difuminado de 'Detalles muy pronto'.
 
 Si algo falla al leer Saraos, termina con error sin tocar ningún fichero.
 Solo usa la librería estándar; Pillow es opcional.
@@ -18,6 +19,7 @@ from __future__ import annotations
 import html
 import io
 import re
+import textwrap
 import sys
 import time
 import urllib.error
@@ -250,6 +252,43 @@ def seccion_proximo(ev: Evento) -> str:
     )
 
 
+def mes_siguiente(f: date) -> date:
+    """El evento siguiente es el mes que viene; en julio y agosto no hay, se salta a septiembre."""
+    anio, mes = (f.year + 1, 1) if f.month == 12 else (f.year, f.month + 1)
+    return date(anio, 9 if mes in (7, 8) else mes, 1)
+
+
+def seccion_teaser(mes: date, comodin: bool = False) -> str:
+    """'Próximo evento' sin fecha aún: cartel y datos difuminados con un 'Detalles muy pronto'.
+
+    Con comodin=True va dentro de un <template> que el navegador usa en cuanto termina el evento
+    anunciado (la Action solo pasa los lunes)."""
+    nombre = MESES_LARGOS[mes.month - 1]
+    seccion = (
+        f'<section class="section next-event next-event--teaser" id="proximo">\n'
+        f'  <h2 class="section__title"><span class="brace">{{</span>Próximo evento<span class="brace">}}</span></h2>\n'
+        f'  <article class="next-event__card">\n'
+        f'    <div class="next-event__poster teaser__poster">\n'
+        f'      <div class="teaser__falso" aria-hidden="true"><strong>{{ASC}} - {nombre}</strong><span></span><span></span><span></span><i></i></div>\n'
+        f'      <span class="teaser__sello"><span aria-hidden="true">🤫</span> Detalles muy pronto</span>\n'
+        f'    </div>\n'
+        f'    <div class="next-event__body">\n'
+        f'      <h3 class="next-event__title"><span class="teaser__borroso" aria-hidden="true">Una charla que no te puedes perder</span>'
+        f'<span class="visually-hidden">Detalles muy pronto</span></h3>\n'
+        f'      <p class="next-event__info"><span aria-hidden="true">📆</span><span><span class="teaser__mes">{nombre.capitalize()} de {mes.year}</span>'
+        f'<small>Viernes por confirmar</small></span></p>\n'
+        f'      <p class="next-event__info"><span aria-hidden="true">📍</span><span><span class="teaser__borroso" aria-hidden="true">Gijón u Oviedo, Asturias</span>'
+        f'<span class="visually-hidden">Lugar por confirmar</span></span></p>\n'
+        f'      <a class="button" href="{BASE}{COMUNIDAD}" target="_blank" rel="noopener">Síguenos en <span class="saraos-logo"><span aria-hidden="true">💃</span>saraos.tech</span></a>\n'
+        f'    </div>\n'
+        f'  </article>\n'
+        f'</section>\n'
+    )
+    if comodin:
+        seccion = '<template id="proximo-teaser">\n' + textwrap.indent(seccion, "  ") + '</template>\n'
+    return textwrap.indent(seccion, "    ")
+
+
 def reemplazar(texto_html: str, ini: str, fin: str, contenido: str, sangria: str) -> str:
     if ini not in texto_html or fin not in texto_html:
         raise ValueError(f"Faltan los marcadores {ini} / {fin} en index.html")
@@ -295,7 +334,11 @@ def main() -> int:
 
     index = INDEX.read_text(encoding="utf-8")
     nuevo = reemplazar(index, INICIO, FIN, "".join(tarjeta(ev, hoy) for ev in eventos), "        ")
-    nuevo = reemplazar(nuevo, P_INICIO, P_FIN, seccion_proximo(proximo) if proximo else "", "    ")
+    if proximo:
+        bloque = seccion_proximo(proximo) + seccion_teaser(mes_siguiente(proximo.fecha), comodin=True)
+    else:
+        bloque = seccion_teaser(mes_siguiente(max(hoy, eventos[0].fecha)))
+    nuevo = reemplazar(nuevo, P_INICIO, P_FIN, bloque, "    ")
 
     # Escribimos solo al final, cuando todo ha ido bien
     DIR_CARTELES.mkdir(parents=True, exist_ok=True)

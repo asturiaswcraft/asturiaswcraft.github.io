@@ -67,7 +67,7 @@ Berlin Code of Conduct (CC BY-SA 4.0), así que la atribución del final debe ma
 
 `stats.html` (https://asturiascrafters.com/stats) muestra la comunidad en números (eventos, inscripciones, ponentes, patrocinio,
 eventos ASC y redes). La genera `scripts/estadisticas.py` con la API de Saraos y las cifras públicas
-de Telegram y Bluesky, y la actualiza la Action semanal.
+de Telegram, Bluesky y eventos.wiki, y la actualiza la Action semanal.
 
 Lo que no tiene dato público se mantiene a mano en el propio script:
 

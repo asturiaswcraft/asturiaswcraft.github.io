@@ -543,6 +543,28 @@ section[id] { scroll-margin-top: 12px; }
 .next-event__info small { display: block; font-weight: 600; font-size: 15px; color: var(--muted); }
 .next-event__info span[aria-hidden] { flex: none; }
 .next-event .button { margin-top: 10px; }
+.next-event--teaser .next-event__card { border-style: dashed; }
+/* Cartel falso difuminado, con el sello encima */
+.teaser__poster { position: relative; aspect-ratio: 16 / 9; display: grid; place-items: center; overflow: hidden; }
+.teaser__falso {
+  position: absolute; inset: 0; padding: 9% 8%;
+  display: flex; flex-direction: column; justify-content: center; gap: 6%;
+  background: linear-gradient(135deg, var(--blue), var(--blue-deep) 60%, var(--blue-ink));
+  color: #fff; filter: blur(7px); transform: scale(1.08);
+}
+.teaser__falso strong { font-size: clamp(20px, 3vw, 34px); font-weight: 900; }
+.teaser__falso span { display: block; height: 7%; width: 70%; border-radius: 999px; background: rgba(255,255,255,.75); }
+.teaser__falso span + span { width: 45%; background: var(--yellow); }
+.teaser__falso span + span + span { width: 55%; background: rgba(255,255,255,.5); }
+.teaser__falso i { position: absolute; right: 8%; bottom: 12%; width: 24%; aspect-ratio: 1; border-radius: 50%; background: #fff; }
+.teaser__sello {
+  position: relative; display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 18px; border-radius: 999px; transform: rotate(-4deg);
+  background: var(--yellow); color: var(--ink); font-weight: 900; font-size: clamp(15px, 1.8vw, 20px);
+  box-shadow: 0 6px 18px rgba(0,0,0,.18), inset 0 0 0 2px var(--ink);
+}
+.teaser__borroso { filter: blur(6px); user-select: none; }
+.teaser__mes { display: block; }
 @media (max-width: 760px) {
   .next-event { padding-top: 40px; padding-bottom: 40px; }
   .next-event .section__title { font-size: 26px; margin-bottom: 16px; }
@@ -1326,7 +1348,7 @@ section[id] { scroll-margin-top: 12px; }
 .bar__fill { display: block; height: 100%; background: var(--blue); border-radius: 999px; }
 .bar__value { font-size: 20px; font-weight: 900; }
 .bar__value small { font-size: 13px; font-weight: 600; color: var(--muted); }
-.redes-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.redes-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
 .red-stat {
   position: relative; overflow: hidden; isolation: isolate;
   display: grid; justify-items: center; gap: 2px;
@@ -1359,15 +1381,13 @@ section[id] { scroll-margin-top: 12px; }
 .red-stat--x .red-stat__marca { color: #000; }
 .red-stat--telegram .red-stat__marca { color: #229ed9; }
 .red-stat--bluesky .red-stat__marca { color: #0085ff; }
-.red-stat--saraos .red-stat__marca { opacity: .16; }
+.red-stat--saraos .red-stat__marca, .red-stat--eventoswiki .red-stat__marca { opacity: .16; }
 .stats__nota { margin: 14px 0 0; font-size: 14px; color: var(--muted); font-style: italic; }
 .stats__nota a { color: var(--blue); font-weight: 800; }
 @media (max-width: 760px) {
   .stats__grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  /* Móvil: LinkedIn (la que más seguidores tiene) a todo el ancho, luego de dos en dos */
-  .redes-stats { grid-template-columns: repeat(2, 1fr); }
-  .red-stat--linkedin { grid-column: 1 / -1; }
-  .red-stat--linkedin .red-stat__num { font-size: 36px; }
+  /* Móvil: redes de tres en tres */
+  .redes-stats { grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .bar { grid-template-columns: 76px 1fr 44px; gap: 10px; }
   .bar__actual { padding: 1px 6px; font-size: 10px; letter-spacing: .02em; }
   .bar__value small { display: none; }
