@@ -1495,10 +1495,10 @@ section[id] { scroll-margin-top: 12px; }
   position: absolute; z-index: 5; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
   width: max-content; max-width: 220px; padding: 8px 10px; white-space: pre-line; text-align: left;
   font-size: 13px; font-weight: 700; line-height: 1.35; color: #fff; background: var(--ink); border-radius: 10px;
-  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .12s;
+  display: none; pointer-events: none; /* oculto del todo: si no, ocupa sitio y crea scroll lateral */
 }
 .evchart__col:lang(en)::after { content: attr(data-t) "\A" attr(data-f) " · " attr(data-n) " registrations"; }
-.evchart__col:hover::after, .evchart__col:focus::after { opacity: 1; visibility: visible; }
+.evchart__col:hover::after, .evchart__col:focus::after { display: block; }
 .evchart__temp:first-child .evchart__col::after { left: 0; transform: none; }
 .evchart__temp:last-child .evchart__col::after { left: auto; right: 0; transform: none; }
 @media (max-width: 640px) {
@@ -1518,6 +1518,7 @@ section[id] { scroll-margin-top: 12px; }
   .llave__pico { width: 10px; background-size: 10px 10px; }
   .llave__linea { background: linear-gradient(transparent 4px, var(--ink) 4px, var(--ink) 6px, transparent 6px); }
   .evchart__col::after { max-width: 170px; font-size: 12px; }
+  .evchart__temp:nth-last-child(2) .evchart__col::after { left: auto; right: 0; transform: none; }
 }
 
 /* Stats: donut de eventos por ciudad */
