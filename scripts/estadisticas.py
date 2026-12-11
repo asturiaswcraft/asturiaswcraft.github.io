@@ -154,6 +154,16 @@ def calcular(eventos: list[dict]) -> dict:
     }
 
 
+# Perfil de cada red: al pulsar la tarjeta se abre
+ENLACES_REDES = {
+    "linkedin": "https://linkedin.com/company/asturiaswcraft",
+    "x": "https://x.com/asturiaswcraft",
+    "saraos": f"{BASE}{COMUNIDAD}",
+    "telegram": "https://t.me/+F_0R2L0OowljMGY0",
+    "bluesky": "https://bsky.app/profile/asturiascrafters.com",
+}
+
+
 def marca_de_agua(red: str) -> str:
     """Logo de la red como marca de agua: los mismos iconos que la sección Enlaces de la portada."""
     if red == "saraos":
@@ -249,7 +259,7 @@ def pagina(d: dict, redes: dict[str, int | None], css_v: str) -> str:
     ciudades = " · ".join(f"{e(c)} {k}" for c, k in d["ciudades"])
     redes_li = "".join(
         f'        <li class="red-stat red-stat--{clave}">{marca_de_agua(clave)}<span class="red-stat__num">{fmt(redes.get(clave))}</span>'
-        f'<span class="red-stat__txt">{nombre}</span></li>\n'
+        f'<a class="red-stat__txt" href="{ENLACES_REDES[clave]}" target="_blank" rel="noopener">{nombre}</a></li>\n'
         for clave, nombre in (("linkedin", "LinkedIn"), ("x", "X"), ("saraos", "Saraos"),
                               ("telegram", "Telegram"), ("bluesky", "Bluesky")))
     hoy = datetime.now(MADRID)

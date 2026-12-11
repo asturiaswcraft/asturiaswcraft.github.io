@@ -1334,7 +1334,15 @@ section[id] { scroll-margin-top: 12px; }
   background: var(--card); border: 2px solid var(--line); border-radius: var(--radius);
 }
 .red-stat__num { font-size: 30px; font-weight: 900; line-height: 1.1; color: var(--blue); }
-.red-stat__txt { font-size: 14px; font-weight: 800; color: var(--muted); }
+.red-stat__txt { font-size: 14px; font-weight: 800; color: var(--muted); text-decoration: none; }
+/* Toda la tarjeta es el enlace a la red */
+.red-stat__txt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.red-stat { transition: border-color .15s, transform .15s; }
+.red-stat:hover, .red-stat:focus-within { border-color: var(--blue); transform: translateY(-2px); }
+.red-stat:hover .red-stat__txt, .red-stat:focus-within .red-stat__txt { color: var(--blue); }
+.red-stat__txt:focus-visible { outline: none; }
+.red-stat:has(.red-stat__txt:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .red-stat { transition: none; } .red-stat:hover, .red-stat:focus-within { transform: none; } }
 /* Logo de cada red, grande y muy tenue, de fondo */
 .red-stat__marca {
   position: absolute; z-index: -1;
