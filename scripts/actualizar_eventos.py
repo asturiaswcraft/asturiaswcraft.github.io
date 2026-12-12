@@ -7,8 +7,8 @@
 - Reescribe el bloque entre <!-- EVENTOS:INICIO --> y <!-- EVENTOS:FIN -->
   con los eventos ya celebrados.
 - Si hay un evento próximo, rellena el bloque entre <!-- PROXIMO:INICIO -->
-  y <!-- PROXIMO:FIN --> con su sección (y un <template> con el aviso del mes siguiente, que la
-  portada muestra sola cuando termina); si no, pone ese aviso difuminado de 'Detalles muy pronto'.
+  y <!-- PROXIMO:FIN --> con su sección (y dos <template>: el aviso del mes siguiente y su tarjeta
+  para Últimos eventos, que la portada usa sola cuando termina, sin esperar a la Action); si no, pone ese aviso difuminado de 'Detalles muy pronto'.
 
 Si algo falla al leer Saraos, termina con error sin tocar ningún fichero.
 Solo usa la librería estándar; Pillow es opcional.
@@ -335,7 +335,10 @@ def main() -> int:
     index = INDEX.read_text(encoding="utf-8")
     nuevo = reemplazar(index, INICIO, FIN, "".join(tarjeta(ev, hoy) for ev in eventos), "        ")
     if proximo:
-        bloque = seccion_proximo(proximo) + seccion_teaser(mes_siguiente(proximo.fecha), comodin=True)
+        # Al terminar, la portada usa estas plantillas: el aviso del mes siguiente y la tarjeta del
+        # evento para ponerla la primera en Últimos eventos (date.max: sin el prefijo "Próximo")
+        bloque = (seccion_proximo(proximo) + seccion_teaser(mes_siguiente(proximo.fecha), comodin=True)
+                  + '    <template id="proximo-tarjeta">\n' + tarjeta(proximo, date.max) + '    </template>\n')
     else:
         bloque = seccion_teaser(mes_siguiente(max(hoy, eventos[0].fecha)))
     nuevo = reemplazar(nuevo, P_INICIO, P_FIN, bloque, "    ")

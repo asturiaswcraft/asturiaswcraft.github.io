@@ -132,6 +132,15 @@
         </article>
       </section>
     </template>
+    <template id="proximo-tarjeta">
+        <a class="event" href="https://saraos.tech/@asturias-software-crafters/events/asc-diciembre-debuggeando-personas-psicologia-para-devs-charla-epus2gtxva5n055n8dm7k" target="_blank" rel="noopener">
+          <img src="assets/eventos/2026-12-11.webp" alt="Cartel: Debuggeando personas, psicología para devs" loading="lazy" width="1600" height="900">
+          <div class="event__body">
+            <p class="event__meta">11 dic 2026 · 📍 Oviedo</p>
+            <h3>Debuggeando personas, psicología para devs</h3>
+          </div>
+        </a>
+    </template>
     <!-- PROXIMO:FIN -->
 
     <!-- QUÉ HACEMOS -->
@@ -451,6 +460,18 @@
         const teaser = document.getElementById('proximo-teaser');
         if (teaser) proximo.replaceWith(teaser.content.cloneNode(true));
         else proximo.remove();
+        // …y el evento que acaba de terminar pasa a ser el primero de Últimos eventos
+        const tarjeta = document.getElementById('proximo-tarjeta');
+        const lista = document.querySelector('#eventos .events');
+        if (tarjeta && lista) {
+          const nueva = tarjeta.content.querySelector('.event');
+          const ya = [...lista.querySelectorAll('.event')].some((a) => a.href === nueva.href);
+          if (!ya) {
+            lista.prepend(nueva.cloneNode(true));
+            const todas = lista.querySelectorAll('.event');
+            if (todas.length > 4) todas[todas.length - 1].remove();
+          }
+        }
       };
       if (proximo) {
         const queda = Date.parse(proximo.dataset.fin) - Date.now();
