@@ -301,6 +301,7 @@ def pagina(carteles: list[Cartel], css_v: str) -> str:
   <footer class="footer">
     <img src="assets/logo-horizontal.png" alt="Asturias Software Crafters" class="footer__logo" width="730" height="245">
     <p>{{ASC}} © {datetime.now(MADRID).year}</p>
+    <p class="footer__cookies"><span aria-hidden="true">🍪</span> Esta web no usa cookies.</p>
   </footer>
   <script>
     // Cuando el evento termina, el cartel deja de anunciarse como "Próximo evento"

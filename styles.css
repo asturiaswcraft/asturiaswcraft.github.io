@@ -892,6 +892,7 @@ section[id] { scroll-margin-top: 12px; }
   .bicho.is-visible .bicho__brazo, .bicho.is-visible .bicho__ojos { animation: none; }
 }
 .footer p { margin: 0; }
+.footer__cookies { font-size: 12px; opacity: .85; }
 /* Enlace oculto a las estadísticas: parece texto normal */
 .footer__stats, .footer__stats:hover, .footer__stats:visited { color: inherit; text-decoration: none; cursor: text; }
 .counter { position: absolute; width: 0; height: 0; opacity: 0; pointer-events: none; }

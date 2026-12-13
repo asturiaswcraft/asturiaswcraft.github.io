@@ -322,6 +322,7 @@ def pagina(d: dict, redes: dict[str, int | None], css_v: str) -> str:
   <footer class="footer">
     <img src="assets/logo-horizontal.png" alt="Asturias Software Crafters" class="footer__logo" width="730" height="245">
     <p>{{ASC}} © {hoy.year}</p>
+    <p class="footer__cookies"><span aria-hidden="true">🍪</span> Esta web no usa cookies.</p>
   </footer>
 </body>
 </html>
