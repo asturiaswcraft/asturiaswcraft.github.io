@@ -45,7 +45,7 @@ PONENTES: list[str] = [
 PONENTES_SIN_CARTEL = 1
 
 # Seguidores de redes sin dato público: actualizar a mano de vez en cuando
-MANUALES = {"linkedin": 536, "x": 188}
+MANUALES = {"linkedin": 539, "x": 205}
 
 # Inscripciones corregidas a mano cuando Saraos se queda corto (p. ej. gente apuntada en
 # otra lista). Se usan en lugar del dato de Saraos para ese evento.
