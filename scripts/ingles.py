@@ -35,6 +35,7 @@ DIAS = {"Lunes": "Monday", "Martes": "Tuesday", "Miércoles": "Wednesday", "Juev
 COMUNES = [
     ("← Volver", "← Back"),
     ("Esta web no usa cookies.", "This site uses no cookies."),
+    ("asturiascrafters [arroba] gmail.com", "asturiascrafters [at] gmail.com"),
     ('alt="Ayuntamiento de Gijón"', 'alt="Gijón City Council"'),
     ("Cartel: ", "Poster: "),
     (">Próximo evento<", ">Upcoming event<"),
