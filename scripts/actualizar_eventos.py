@@ -213,13 +213,13 @@ def guardar_cartel(ev: Evento) -> None:
 
 def tarjeta(ev: Evento, hoy: date) -> str:
     fecha = f"{ev.fecha.day} {MESES_CORTOS[ev.fecha.month - 1]} {ev.fecha.year}"
-    prefijo = "Próximo · " if ev.fecha >= hoy else ""
+    prefijo = "Próximo: " if ev.fecha >= hoy else ""
     e = html.escape
     return (
         f'        <a class="event" href="{e(ev.url)}" target="_blank" rel="noopener">\n'
         f'          <img src="assets/eventos/{e(ev.cartel_fichero)}" alt="Cartel: {e(ev.titulo)}" loading="lazy" width="1600" height="900">\n'
         f'          <div class="event__body">\n'
-        f'            <p class="event__meta">{prefijo}{fecha} · 📍 {e(ev.ciudad)}</p>\n'
+        f'            <p class="event__meta">{prefijo}{fecha}, en {e(ev.ciudad)}</p>\n'
         f'            <h3>{e(ev.titulo)}</h3>\n'
         f'          </div>\n'
         f'        </a>\n'
@@ -231,7 +231,7 @@ def seccion_proximo(ev: Evento) -> str:
     f = ev.inicio or datetime.combine(ev.fecha, datetime.min.time(), MADRID)
     cuando = f"{DIAS[f.weekday()].capitalize()} {f.day} de {MESES_LARGOS[f.month - 1]}"
     if ev.inicio:
-        cuando += f" · {ev.inicio:%H:%M}" + (f" – {ev.fin:%H:%M}" if ev.fin else "")
+        cuando += (f", de {ev.inicio:%H:%M} a {ev.fin:%H:%M}" if ev.fin else f", a las {ev.inicio:%H:%M}")
     fin_iso = (ev.fin or ev.inicio or f).isoformat()
     return (
         f'    <section class="section next-event" id="proximo" data-fin="{e(fin_iso)}">\n'
@@ -242,10 +242,10 @@ def seccion_proximo(ev: Evento) -> str:
         f'        </a>\n'
         f'        <div class="next-event__body">\n'
         f'          <h3 class="next-event__title">{e(ev.titulo)}</h3>\n'
-        f'          <p class="next-event__info"><span aria-hidden="true">📆</span><span>{e(cuando)}</span></p>\n'
-        f'          <p class="next-event__info"><span aria-hidden="true">📍</span><span>{e(ev.lugar or ev.ciudad)}'
+        f'          <p class="next-event__info"><span>{e(cuando)}</span></p>\n'
+        f'          <p class="next-event__info"><span>{e(ev.lugar or ev.ciudad)}'
         + (f'<small>{e(ev.direccion)}</small>' if ev.direccion else '') + '</span></p>\n'
-        f'          <a class="button" href="{e(ev.url)}" target="_blank" rel="noopener">Apúntate en <span class="saraos-logo"><span aria-hidden="true">💃</span>saraos.tech</span></a>\n'
+        f'          <a class="button" href="{e(ev.url)}" target="_blank" rel="noopener">Apúntate en <span class="saraos-logo">saraos.tech</span></a>\n'
         f'        </div>\n'
         f'      </article>\n'
         f'    </section>\n'
@@ -270,16 +270,16 @@ def seccion_teaser(mes: date, comodin: bool = False) -> str:
         f'  <article class="next-event__card">\n'
         f'    <div class="next-event__poster teaser__poster">\n'
         f'      <div class="teaser__falso" aria-hidden="true"><strong>{{ASC}} - {nombre}</strong><span></span><span></span><span></span><i></i></div>\n'
-        f'      <span class="teaser__sello"><span aria-hidden="true">🤫</span> Detalles muy pronto</span>\n'
+        f'      <span class="teaser__sello">Detalles muy pronto</span>\n'
         f'    </div>\n'
         f'    <div class="next-event__body">\n'
         f'      <h3 class="next-event__title"><span class="teaser__borroso" aria-hidden="true">Una charla que no te puedes perder</span>'
         f'<span class="visually-hidden">Detalles muy pronto</span></h3>\n'
-        f'      <p class="next-event__info"><span aria-hidden="true">📆</span><span><span class="teaser__mes">{nombre.capitalize()} de {mes.year}</span>'
+        f'      <p class="next-event__info"><span><span class="teaser__mes">{nombre.capitalize()} de {mes.year}</span>'
         f'<small>Viernes por confirmar</small></span></p>\n'
-        f'      <p class="next-event__info"><span aria-hidden="true">📍</span><span><span class="teaser__borroso" aria-hidden="true">Gijón u Oviedo, Asturias</span>'
+        f'      <p class="next-event__info"><span><span class="teaser__borroso" aria-hidden="true">Gijón u Oviedo, Asturias</span>'
         f'<span class="visually-hidden">Lugar por confirmar</span></span></p>\n'
-        f'      <a class="button" href="{BASE}{COMUNIDAD}" target="_blank" rel="noopener">Síguenos en <span class="saraos-logo"><span aria-hidden="true">💃</span>saraos.tech</span></a>\n'
+        f'      <a class="button" href="{BASE}{COMUNIDAD}" target="_blank" rel="noopener">Síguenos en <span class="saraos-logo">saraos.tech</span></a>\n'
         f'    </div>\n'
         f'  </article>\n'
         f'</section>\n'

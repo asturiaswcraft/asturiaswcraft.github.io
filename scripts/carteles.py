@@ -180,7 +180,7 @@ def sello(codigo: str) -> str:
 def tarjeta(c: Cartel) -> str:
     e = html.escape
     fecha = f"{c.inicio.day} {MESES_CORTOS[c.inicio.month - 1]} {c.inicio.year}"
-    meta = f"{fecha} · 📍 {c.ciudad}"
+    meta = f"{fecha}, en {c.ciudad}"
     if c.fichero:
         encuadre = ENCUADRE.get(c.url_evento.rsplit("/", 1)[-1])
         estilo = f' style="object-position: {e(encuadre)}"' if encuadre else ""
@@ -253,7 +253,7 @@ def pagina(carteles: list[Cartel], css_v: str) -> str:
         '<select class="archive__select" aria-label="Ir a una temporada" '
         'onchange="if (this.value) location.hash = this.value">'
         '<option value="" selected disabled>Temporadas</option>'
-        + "".join(f'<option value="#temporada-{n}">T{n} · {etiquetas[n]}</option>'
+        + "".join(f'<option value="#temporada-{n}">Temporada {n} ({etiquetas[n]})</option>'
                   for n in sorted(por_temp, reverse=True))
         + '</select>'
     )
@@ -263,7 +263,7 @@ def pagina(carteles: list[Cartel], css_v: str) -> str:
         secciones += (
             f'    <section class="section season" id="temporada-{n}">\n'
             f'      <h2 class="section__title season__title"><span class="season__name"><span class="brace">{{</span>Temporada {n}<span class="brace">}}</span></span>'
-            f' <span class="season__years">{etiquetas[n]} · {len(lista)} evento{"s" if len(lista) != 1 else ""}</span></h2>\n'
+            f' <span class="season__years">{len(lista)} evento{"s" if len(lista) != 1 else ""} en {etiquetas[n]}</span></h2>\n'
             f'      <ul class="posters">\n{"".join(tarjeta(c) for c in lista)}      </ul>\n'
             f'    </section>\n\n'
         )
@@ -296,12 +296,12 @@ def pagina(carteles: list[Cartel], css_v: str) -> str:
 
 {nube(carteles)}{secciones}{gracias()}  </main>
 
-  <a class="fab-idea" href="https://go.asturiascrafters.com/c4t" target="_blank" rel="noopener" aria-label="Call For Things: propón tu idea" title="Call For Things"><span aria-hidden="true">💡</span>CFT</a>
+  <a class="fab-idea" href="https://go.asturiascrafters.com/c4t" target="_blank" rel="noopener" aria-label="Call For Things: propón tu idea" title="Call For Things">CFT</a>
 
   <footer class="footer">
     <img src="assets/logo-horizontal.png" alt="Asturias Software Crafters" class="footer__logo" width="730" height="245">
     <p>{{ASC}} © {datetime.now(MADRID).year}</p>
-    <p class="footer__cookies"><span aria-hidden="true">🍪</span> Esta web no usa cookies.</p>
+    <p class="footer__cookies">Esta web no usa cookies.</p>
   </footer>
   <script>
     // Cuando el evento termina, el cartel deja de anunciarse como "Próximo evento"

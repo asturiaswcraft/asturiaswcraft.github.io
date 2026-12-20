@@ -25,8 +25,8 @@ def _enlace_local(fichero: str) -> str:
 def selector(pagina: str, idioma: str = "es", banderas: bool = False) -> str:
     """Pastilla ES | EN. En castellano enlaza a en/…; en inglés, a ../…
 
-    Con banderas=True muestra 🇪🇸 / 🇬🇧 en vez de las letras (menú móvil de la portada)."""
-    txt_es, txt_en = ("🇪🇸", "🇬🇧") if banderas else ("ES", "EN")
+    Con banderas=True muestra «Español» / «English» en vez de las letras (menú móvil de la portada)."""
+    txt_es, txt_en = ("Español", "English") if banderas else ("ES", "EN")
     extra_es = ' aria-label="Español" title="Español"' if banderas else ""
     extra_en = ' aria-label="English" title="English"' if banderas else ""
     es, en, _, _ = PAGINAS[pagina]

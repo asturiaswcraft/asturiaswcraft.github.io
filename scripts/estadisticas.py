@@ -174,10 +174,8 @@ ENLACES_REDES = {
 
 def marca_de_agua(red: str) -> str:
     """Logo de la red como marca de agua: los mismos iconos que la sección Enlaces de la portada."""
-    if red == "saraos":
-        return '<span class="red-stat__marca" aria-hidden="true">💃</span>'
     if red == "eventoswiki":
-        return '<span class="red-stat__marca" aria-hidden="true">📅</span>'
+        return '<span class="red-stat__marca" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>'
     portada = (RAIZ / "index.html").read_text(encoding="utf-8")
     m = re.search(rf'link__emoji--{red}" aria-hidden="true">(<svg.*?</svg>)', portada)
     if not m:
@@ -233,7 +231,7 @@ def donut(d: dict) -> str:
         tramos.append(f"{color} {ini + .8:.1f}deg {fin - .8:.1f}deg, var(--card) {fin - .8:.1f}deg {fin + .8:.1f}deg")
         acum = fin
         leyenda.append(f'<li><span class="donut__punto" style="background: {color}"></span>'
-                       f'<strong>{e(ciudad)}</strong><span class="donut__cifra">{k}<small> · {round(k / total * 100)}%</small></span></li>')
+                       f'<strong>{e(ciudad)}</strong><span class="donut__cifra">{k}<small> ({round(k / total * 100)}%)</small></span></li>')
     return (f'      <figure class="donut">\n'
             f'        <div class="donut__anillo" role="img" aria-label="{", ".join(f"{e(c)} {k}" for c, k in d["ciudades"])}" '
             f'style="background: conic-gradient(var(--card) 0deg .8deg, {", ".join(tramos)})">'
@@ -264,9 +262,9 @@ def pagina(d: dict, redes: dict[str, int | None], css_v: str) -> str:
         f'        <li class="bar{" bar--actual" if n == actual else ""}"><span class="bar__label">T{n}<small>{e(et)}</small>'
         + ('<span class="bar__actual">en curso</span>' if n == actual else '') + '</span>'
         f'<span class="bar__track"><span class="bar__fill" style="width: {round(m / maximo * 100)}%"></span></span>'
-        f'<span class="bar__value">{m}<small> · {k} eventos</small></span></li>\n'
+        f'<span class="bar__value">{m}<small> en {k} eventos</small></span></li>\n'
         for n, et, m, k in d["por_temporada"])
-    ciudades = " · ".join(f"{e(c)} {k}" for c, k in d["ciudades"])
+    ciudades = " y ".join(f"{k} en {e(c)}" for c, k in d["ciudades"])
     redes_li = "".join(
         f'        <li class="red-stat red-stat--{clave}">{marca_de_agua(clave)}<span class="red-stat__num">{fmt(redes.get(clave))}</span>'
         f'<a class="red-stat__txt" href="{ENLACES_REDES[clave]}" target="_blank" rel="noopener">{nombre}</a></li>\n'
@@ -322,7 +320,7 @@ def pagina(d: dict, redes: dict[str, int | None], css_v: str) -> str:
   <footer class="footer">
     <img src="assets/logo-horizontal.png" alt="Asturias Software Crafters" class="footer__logo" width="730" height="245">
     <p>{{ASC}} © {hoy.year}</p>
-    <p class="footer__cookies"><span aria-hidden="true">🍪</span> Esta web no usa cookies.</p>
+    <p class="footer__cookies">Esta web no usa cookies.</p>
   </footer>
 </body>
 </html>
