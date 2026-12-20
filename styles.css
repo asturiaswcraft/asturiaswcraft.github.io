@@ -795,7 +795,7 @@ section[id] { scroll-margin-top: 12px; }
 }
 .partner img { max-height: 100px; width: auto; }
 .partner img[src*="gijon.png"] { max-height: 64px; }
-.partners__nota { margin: 20px 0 0; font-size: 17px; }
+.partners__nota { margin: 20px 0 0; padding: 14px 18px; font-size: 17px; background: rgba(255, 255, 255, .5); border-left: 3px solid rgba(255, 214, 10, .6); }
 .partners__nota a { color: var(--blue); font-weight: 800; }
 
 .footer {
@@ -1150,8 +1150,9 @@ section[id] { scroll-margin-top: 12px; }
   .partners { grid-template-columns: 1fr 1fr; gap: 10px; }
   .partner { min-height: 84px; padding: 10px 12px; }
   .partner img { max-height: 54px; max-width: 100%; height: auto; }
-  .partner img[src*="gijon.png"] { max-height: 40px; }
-  .partner:last-child:nth-child(odd) { grid-column: 1 / -1; } /* el que queda solo, centrado */
+  .partner img[src*="gijon.png"] { max-height: 48px; } /* en móvil es el de Cultura y Educación */
+  .partner:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .partners__nota { padding: 12px 14px; font-size: 15px; } /* el que queda solo, centrado */
   .past-partners__title { margin: 24px 0 8px; font-size: 13px; }
 
   /* Conferencias */

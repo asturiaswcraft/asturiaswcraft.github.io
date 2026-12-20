@@ -226,7 +226,8 @@ def gracias() -> str:
     portada = (RAIZ / "index.html").read_text(encoding="utf-8")
     bloque = portada[portada.index('id="colaboran"'):]
     bloque = bloque[:bloque.index("</section>")]
-    actuales = re.findall(r'<div class="partner">(<img[^>]+>)</div>', bloque)
+    # Un logo puede ir en <picture> con otra versión para móvil: aquí vale el <img> de escritorio
+    actuales = re.findall(r'<div class="partner">(?:<picture>(?:<source[^>]+>)*)?(<img[^>]+>)(?:</picture>)?</div>', bloque)
     pasados = re.findall(r'<li>(<a class="past-partner".*?</a>)</li>', bloque)
     logos = [f'<span class="past-partner">{img}</span>' for img in actuales] + pasados
     items = "".join(f"\n        <li>{l}</li>" for l in logos)

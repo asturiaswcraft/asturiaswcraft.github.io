@@ -35,6 +35,7 @@ DIAS = {"Lunes": "Monday", "Martes": "Tuesday", "Miércoles": "Wednesday", "Juev
 COMUNES = [
     ("← Volver", "← Back"),
     ("Esta web no usa cookies.", "This site uses no cookies."),
+    ('alt="Ayuntamiento de Gijón"', 'alt="Gijón City Council"'),
     ("Cartel: ", "Poster: "),
     (">Próximo evento<", ">Upcoming event<"),
     ("¡Gracias a todos!", "Thank you all!"),
@@ -113,7 +114,6 @@ INICIO = [
     ("La red de personas que dinamizamos comunidades tech de habla hispana",
      "The network of people who drive Spanish-speaking tech communities"),
     ("Colaboran<span", "Partners<span"),
-    ('alt="Ayuntamiento de Gijón"', 'alt="Gijón City Council"'),
     ("Quiero%20colaborar%20con%20ASC", "I%27d%20like%20to%20collaborate%20with%20ASC"),
     ("¿Tu empresa o institución quiere echar una mano? Escríbenos a", "Would your company or organisation like to lend a hand? Write to us at"),
     ("También han colaborado", "They've also supported us"),
