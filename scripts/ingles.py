@@ -63,8 +63,6 @@ INICIO = [
     ('aria-label="¿Tienes algo que contar? Call for things abierto"', 'aria-label="Got something to share? Call for things open"'),
     ("¿Tienes algo que contar?", "Got something to share?"),
     ("Logo de Asturias Software Crafters: lanzar confeti", "Asturias Software Crafters logo: throw confetti"),
-    ("¡hola!", "hello!"),
-    ('aria-label="Saludar"', 'aria-label="Say hello"'),
     ("Nuestra misión es generar un punto de encuentro, en el formato que sea, para aprender y estar en comunidad alrededor de la tecnología.",
      "Our mission is to create a meeting place, in whatever format, to learn and build a community centred around technology."),
     ("Gijón/Oviedo · Asturias</li>", "Gijón/Oviedo · Asturias, Spain</li>"),
@@ -101,13 +99,13 @@ INICIO = [
     ("Un sitio donde pasar un buen rato, conocer gente del sector y alargar la conversación con algo de cenar.",
      "A place to have a good time, meet people from the sector and keep the conversation going over a bite to eat."),
     ("Enlaces<span", "Links<span"),
-    ("Eventos en <em>Saraos.Tech</em>", "Events on <em>Saraos.Tech</em>"),
+    ("Eventos en Saraos.Tech", "Events on Saraos.Tech"),
     ("Apúntate al próximo", "Sign up for the next one"),
     ("Canal de Telegram", "Telegram channel"),
     ("Avisos, ofertas de empleo, salidas a otros eventos…", "Announcements, job vacancies, trips to other events…"),
     ("Últimos eventos", "Latest events"),
-    ("📍 La localización exacta puede cambiar en cada evento: echa un vistazo a cada convocatoria para saber dónde nos vemos.",
-     "📍 The exact location may vary for each event: check each event listing to find out where we're meeting."),
+    ("La localización exacta puede cambiar en cada evento: echa un vistazo a cada convocatoria para saber dónde nos vemos.",
+     "The exact location may vary for each event: check each event listing to find out where we're meeting."),
     ("Ver todos los eventos →", "View all events →"),
     ("Equipo actual", "Current team"),
     ("En pausa", "On a break"),
@@ -116,8 +114,7 @@ INICIO = [
      "The network of people who drive Spanish-speaking tech communities"),
     ("Colaboran<span", "Partners<span"),
     ("Quiero%20colaborar%20con%20ASC", "I%27d%20like%20to%20collaborate%20with%20ASC"),
-    ("¿Quieres colaborar?", "Want to get involved?"),
-    ("<small>Escríbenos</small>", "<small>Drop us a line</small>"),
+    ("¿Tu empresa o institución quiere echar una mano? Escríbenos a", "Would your company or organisation like to lend a hand? Write to us at"),
     ("También han colaborado", "They've also supported us"),
     ("Conferencias amigas", "Partner conferences"),
     ("Una charla, un taller, una dinámica o algo que todavía no tiene nombre. Aunque nos llamemos "
@@ -126,8 +123,9 @@ INICIO = [
      "<em>Software Crafters</em>, we're open to anything: if you fancy sharing it, there's a place for "
      "it here."),
     ("Asturias Software Crafters: saludar", "Asturias Software Crafters: say hello"),
-    ("</span> Escríbenos</a>", "</span> Drop us a line</a>"),
-    ("¡Hola! 👋", "Hello! 👋"),
+    ("¡Hola!</span>", "Hello!</span>"),
+    ("¡Hola! <button", "Hello! <button"),
+    ('aria-label="Saludar"', 'aria-label="Say hello"'),
 ]
 
 # ───────────────────────── Catálogo ─────────────────────────
@@ -338,6 +336,9 @@ def fechas(t: str) -> str:
     t = re.sub(rf"\b(\d{{1,2}}) ({cortos}) (\d{{4}})\b",
                lambda m: f"{m[1]} {SHORT[CORTOS.index(m[2])]} {m[3]}", t)
     t = re.sub(rf"\b({cortos}) (\d{{4}})\b", lambda m: f"{SHORT[CORTOS.index(m[1])]} {m[2]}", t)
+    t = re.sub(r"(\d{4}), en ", r"\1, in ", t)  # «13 nov 2026, en Gijón»
+    t = re.sub(r", de (\d\d:\d\d) a (\d\d:\d\d)", r", \1 to \2", t)
+    t = re.sub(r", a las (\d\d:\d\d)", r", at \1", t)
     return re.sub(r"\bdesde ([A-Z][a-z]{2} \d{4})", r"since \1", t)
 
 
@@ -366,7 +367,7 @@ def traducir(t: str, pagina: str) -> tuple[str, list[str]]:
     if pagina == "catalogo":
         t = re.sub(r'(<li class="topic[^"]*">)([^<]+)(</li>)', lambda m: m[1] + TEMAS.get(m[2], m[2]) + m[3], t)
         t = re.sub(r"\bTemporada (\d+)", r"Season \1", t)
-        t = re.sub(r" · (\d+) eventos?<", lambda m: f" · {m[1]} event{'s' if m[1] != '1' else ''}<", t)
+        t = re.sub(r">(\d+) eventos? en ", lambda m: f">{m[1]} event{'s' if m[1] != '1' else ''} in ", t)
     if pagina == "inicio":
         t = re.sub(r'teaser__mes">(\w+) de (\d{4})<',
                    lambda m: f'teaser__mes">{MONTHS[MESES.index(m[1].lower())]} {m[2]}<', t)
@@ -378,7 +379,8 @@ def traducir(t: str, pagina: str) -> tuple[str, list[str]]:
                    r'\1\n        <p class="band__nota">* Our events are mostly in Spanish, although we '
                    r"don't rule out holding some in English in the future.</p>", t, count=1)
     if pagina == "stats":
-        t = re.sub(r" · (\d+) eventos<", r" · \1 events<", t)
+        t = re.sub(r" en (\d+) eventos<", r" across \1 events<", t)
+        t = re.sub(r"(\d+) en ([^<]+?) y (\d+) en ([^<]+?)<", r"\1 in \2 and \3 in \4<", t)
         t = re.sub(r"\bde (\d+), con apoyo de empresas e instituciones", r"out of \1, backed by companies and institutions", t)
         t = re.sub(r"(\d)\.(\d{3})\b", r"\1,\2", t)  # 1.015 -> 1,015
     return fechas(t), perdidas
