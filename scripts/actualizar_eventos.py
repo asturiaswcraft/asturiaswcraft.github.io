@@ -229,15 +229,15 @@ def guardar_cartel(ev: Evento) -> None:
     ev._datos = datos  # se escribe al final, solo si todo ha ido bien
 
 
-def tarjeta(ev: Evento, hoy: date) -> str:
-    fecha = f"{ev.fecha.day} {MESES_CORTOS[ev.fecha.month - 1]} {ev.fecha.year}"
-    prefijo = "Próximo: " if ev.fecha >= hoy else ""
+def tarjeta(ev: Evento) -> str:
+    fecha = f"{ev.fecha.day} de {MESES_LARGOS[ev.fecha.month - 1]} de {ev.fecha.year}"
     e = html.escape
     return (
         f'        <a class="event" href="{e(ev.url)}" target="_blank" rel="noopener">\n'
         f'          <img src="assets/eventos/{e(ev.cartel_fichero)}" alt="Cartel: {e(ev.titulo)}" loading="lazy" width="1600" height="900">\n'
         f'          <div class="event__body">\n'
-        f'            <p class="event__meta">{prefijo}{fecha}, en {e(ev.ciudad)}</p>\n'
+        f'            <p class="event__meta"><span class="event__fecha">{fecha}</span> '
+        f'<i aria-hidden="true">/</i> <span>{e(ev.ciudad)}</span></p>\n'
         f'            <h3>{e(ev.titulo)}</h3>\n'
         f'          </div>\n'
         f'        </a>\n'
@@ -371,13 +371,13 @@ def main() -> int:
         guardar_cartel(ev)
 
     index = INDEX.read_text(encoding="utf-8")
-    nuevo = reemplazar(index, INICIO, FIN, "".join(tarjeta(ev, hoy) for ev in eventos), "        ")
+    nuevo = reemplazar(index, INICIO, FIN, "".join(tarjeta(ev) for ev in eventos), "        ")
     if proximo:
         # Al terminar, la portada usa estas plantillas: el aviso del mes siguiente y la tarjeta del
-        # evento para ponerla la primera en Últimos eventos (date.max: sin el prefijo "Próximo")
+        # evento para ponerla la primera en Últimos eventos
         bloque = (seccion_proximo(proximo) + seccion_teaser(mes_siguiente(proximo.fecha), comodin=True,
                                                                confirmada=fecha_confirmada(proximo.fecha, hoy))
-                  + '    <template id="proximo-tarjeta">\n' + tarjeta(proximo, date.max) + '    </template>\n')
+                  + '    <template id="proximo-tarjeta">\n' + tarjeta(proximo) + '    </template>\n')
     else:
         bloque = seccion_teaser(mes_siguiente(max(hoy, eventos[0].fecha)),
                                 confirmada=fecha_confirmada(eventos[0].fecha, hoy))
