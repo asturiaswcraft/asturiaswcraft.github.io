@@ -564,6 +564,11 @@ section[id] { scroll-margin-top: 12px; }
 }
 .teaser__borroso { filter: blur(6px); user-select: none; }
 .teaser__mes { display: block; }
+/* Pie del aviso cuando la fecha ya es segura: botón y, a la derecha, el sello */
+.teaser__pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-top: 10px; }
+.next-event .teaser__pie .button { margin-top: 0; }
+.teaser__confirmada { flex: none; width: 150px; height: auto; color: var(--blue); transform: rotate(-4deg); }
+.teaser__confirmada text { fill: currentColor; font: inherit; font-size: 18px; font-weight: 900; }
 @media (max-width: 760px) {
   .next-event { padding-top: 40px; padding-bottom: 40px; }
   .next-event .section__title { font-size: 26px; margin-bottom: 16px; }
@@ -574,6 +579,9 @@ section[id] { scroll-margin-top: 12px; }
   .next-event__info { gap: 8px; margin-bottom: 6px; font-size: 14px; }
   .next-event__info small { font-size: 13px; }
   .next-event .button { margin-top: 6px; padding: 10px 18px; font-size: 15px; }
+  /* No cabe junto al botón: sube a la derecha del lugar y la fecha */
+  .teaser__pie { position: relative; }
+  .teaser__confirmada { position: absolute; right: 4px; bottom: calc(100% + 10px); width: 120px; }
 }
 
 /* Equipo actual: banda suave a todo el ancho con el patrón casi invisible */

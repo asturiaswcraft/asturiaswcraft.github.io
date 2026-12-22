@@ -34,7 +34,14 @@ COMUNIDAD = "/@asturias-software-crafters"
 LISTADOS = [COMUNIDAD, COMUNIDAD + "/events"]
 # Fechas ya decididas de eventos que aún no están publicados en Saraos: salen en el aviso de
 # "Próximo evento" en vez de "Viernes por confirmar". Las pasadas se ignoran.
-FECHAS_CONFIRMADAS = [date(2027, 1, 22)]
+# Cada fecha lleva su ciudad ("" si aún no se sabe).
+FECHAS_CONFIRMADAS = {date(2027, 1, 22): "Oviedo"}
+SELLO_CONFIRMADA = (
+    '<svg class="teaser__confirmada" viewBox="0 0 180 60" role="img" aria-label="Fecha confirmada">'
+    '<rect x="2" y="2" width="176" height="56" fill="none" stroke="currentColor" stroke-width="3"/>'
+    '<path d="M16 31l9 9 17-20" fill="none" stroke="currentColor" stroke-width="6"/>'
+    '<text x="54" y="27">Fecha</text><text x="54" y="46">confirmada</text></svg>'
+)
 NUM_EVENTOS = 4
 MIN_EVENTOS = 2
 ANCHO_CARTEL = 1600
@@ -283,10 +290,20 @@ def seccion_teaser(mes: date, comodin: bool = False, confirmada: date | None = N
         mes = confirmada
     nombre = MESES_LARGOS[mes.month - 1]
     if confirmada:
-        cuando = f"Fecha confirmada: {DIAS[confirmada.weekday()].capitalize()}, {confirmada.day} {nombre}"
+        cuando = f'<span aria-hidden="true">📆</span><span>{confirmada.day}, {nombre}</span>'
     else:
-        cuando = (f'<span class="teaser__mes">{nombre.capitalize()} de {mes.year}</span>'
-                  f'<small>Viernes por confirmar</small>')
+        cuando = (f'<span><span class="teaser__mes">{nombre.capitalize()} de {mes.year}</span>'
+                  f'<small>Viernes por confirmar</small></span>')
+    ciudad = FECHAS_CONFIRMADAS.get(confirmada, "")
+    if ciudad:
+        donde = f'<span aria-hidden="true">📍</span><span>{ciudad}</span>'
+    else:
+        donde = ('<span><span class="teaser__borroso" aria-hidden="true">Gijón u Oviedo, Asturias</span>'
+                 '<span class="visually-hidden">Lugar por confirmar</span></span>')
+    boton = (f'<a class="button" href="{BASE}{COMUNIDAD}" target="_blank" rel="noopener">'
+             f'Síguenos en <span class="saraos-logo">saraos.tech</span></a>')
+    if confirmada:
+        boton = f'<div class="teaser__pie">{boton}{SELLO_CONFIRMADA}</div>'
     seccion = (
         f'<section class="section next-event next-event--teaser" id="proximo">\n'
         f'  <h2 class="section__title"><span class="brace">{{</span>Próximo evento<span class="brace">}}</span></h2>\n'
@@ -298,10 +315,9 @@ def seccion_teaser(mes: date, comodin: bool = False, confirmada: date | None = N
         f'    <div class="next-event__body">\n'
         f'      <h3 class="next-event__title"><span class="teaser__borroso" aria-hidden="true">Una charla que no te puedes perder</span>'
         f'<span class="visually-hidden">Detalles muy pronto</span></h3>\n'
-        f'      <p class="next-event__info"><span>{cuando}</span></p>\n'
-        f'      <p class="next-event__info"><span><span class="teaser__borroso" aria-hidden="true">Gijón u Oviedo, Asturias</span>'
-        f'<span class="visually-hidden">Lugar por confirmar</span></span></p>\n'
-        f'      <a class="button" href="{BASE}{COMUNIDAD}" target="_blank" rel="noopener">Síguenos en <span class="saraos-logo">saraos.tech</span></a>\n'
+        f'      <p class="next-event__info">{donde}</p>\n'
+        f'      <p class="next-event__info">{cuando}</p>\n'
+        f'      {boton}\n'
         f'    </div>\n'
         f'  </article>\n'
         f'</section>\n'
