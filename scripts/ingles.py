@@ -35,6 +35,7 @@ DIAS = {"Lunes": "Monday", "Martes": "Tuesday", "Miércoles": "Wednesday", "Juev
 COMUNES = [
     ("← Volver", "← Back"),
     ("Esta web no usa cookies.", "This site uses no cookies."),
+    ("<small>Viernes por confirmar</small>", "<small>Friday, date TBC</small>"),
     ("asturiascrafters [arroba] gmail.com", "asturiascrafters [at] gmail.com"),
     ('alt="Ayuntamiento de Gijón"', 'alt="Gijón City Council"'),
     ("Cartel: ", "Poster: "),
@@ -55,7 +56,6 @@ INICIO = [
     # Aviso de 'Próximo evento' sin fecha (scripts/actualizar_eventos.py, seccion_teaser)
     ("Detalles muy pronto", "Details coming soon"),
     ("Una charla que no te puedes perder", "A talk you won't want to miss"),
-    ("<small>Viernes por confirmar</small>", "<small>Friday, date TBC</small>"),
     ("Gijón u Oviedo, Asturias", "Gijón or Oviedo, Asturias"),
     ("Lugar por confirmar", "Venue TBC"),
     ('Síguenos en <span class="saraos-logo">', 'Follow us on <span class="saraos-logo">'),
@@ -371,6 +371,8 @@ def traducir(t: str, pagina: str) -> tuple[str, list[str]]:
         t = re.sub(r"\bTemporada (\d+)", r"Season \1", t)
         t = re.sub(r">(\d+) eventos? en ", lambda m: f">{m[1]} event{'s' if m[1] != '1' else ''} in ", t)
     if pagina == "inicio":
+        t = re.sub(r"Fecha confirmada: (\w+), (\d{1,2}) (\w+)<",
+                   lambda m: f"Confirmed date: {DIAS[m[1]]}, {m[2]} {MONTHS[MESES.index(m[3])]}<", t)
         t = re.sub(r'teaser__mes">(\w+) de (\d{4})<',
                    lambda m: f'teaser__mes">{MONTHS[MESES.index(m[1].lower())]} {m[2]}<', t)
         t = re.sub(r'(teaser__falso" aria-hidden="true"><strong>\{ASC\} - )(\w+)<',

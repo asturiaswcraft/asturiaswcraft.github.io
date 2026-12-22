@@ -32,6 +32,9 @@ from zoneinfo import ZoneInfo
 BASE = "https://saraos.tech"
 COMUNIDAD = "/@asturias-software-crafters"
 LISTADOS = [COMUNIDAD, COMUNIDAD + "/events"]
+# Fechas ya decididas de eventos que aún no están publicados en Saraos: salen en el aviso de
+# "Próximo evento" en vez de "Viernes por confirmar". Las pasadas se ignoran.
+FECHAS_CONFIRMADAS = [date(2027, 1, 22)]
 NUM_EVENTOS = 4
 MIN_EVENTOS = 2
 ANCHO_CARTEL = 1600
@@ -258,12 +261,24 @@ def mes_siguiente(f: date) -> date:
     return date(anio, 9 if mes in (7, 8) else mes, 1)
 
 
-def seccion_teaser(mes: date, comodin: bool = False) -> str:
+def fecha_confirmada(ultimo: date, hoy: date) -> date | None:
+    """La primera fecha confirmada posterior al último evento conocido y que no haya pasado."""
+    return min((f for f in FECHAS_CONFIRMADAS if f > ultimo and f >= hoy), default=None)
+
+
+def seccion_teaser(mes: date, comodin: bool = False, confirmada: date | None = None) -> str:
     """'Próximo evento' sin fecha aún: cartel y datos difuminados con un 'Detalles muy pronto'.
 
     Con comodin=True va dentro de un <template> que el navegador usa en cuanto termina el evento
     anunciado (la Action solo pasa los lunes)."""
+    if confirmada:
+        mes = confirmada
     nombre = MESES_LARGOS[mes.month - 1]
+    if confirmada:
+        cuando = f"Fecha confirmada: {DIAS[confirmada.weekday()].capitalize()}, {confirmada.day} {nombre}"
+    else:
+        cuando = (f'<span class="teaser__mes">{nombre.capitalize()} de {mes.year}</span>'
+                  f'<small>Viernes por confirmar</small>')
     seccion = (
         f'<section class="section next-event next-event--teaser" id="proximo">\n'
         f'  <h2 class="section__title"><span class="brace">{{</span>Próximo evento<span class="brace">}}</span></h2>\n'
@@ -275,8 +290,7 @@ def seccion_teaser(mes: date, comodin: bool = False) -> str:
         f'    <div class="next-event__body">\n'
         f'      <h3 class="next-event__title"><span class="teaser__borroso" aria-hidden="true">Una charla que no te puedes perder</span>'
         f'<span class="visually-hidden">Detalles muy pronto</span></h3>\n'
-        f'      <p class="next-event__info"><span><span class="teaser__mes">{nombre.capitalize()} de {mes.year}</span>'
-        f'<small>Viernes por confirmar</small></span></p>\n'
+        f'      <p class="next-event__info"><span>{cuando}</span></p>\n'
         f'      <p class="next-event__info"><span><span class="teaser__borroso" aria-hidden="true">Gijón u Oviedo, Asturias</span>'
         f'<span class="visually-hidden">Lugar por confirmar</span></span></p>\n'
         f'      <a class="button" href="{BASE}{COMUNIDAD}" target="_blank" rel="noopener">Síguenos en <span class="saraos-logo">saraos.tech</span></a>\n'
@@ -337,10 +351,12 @@ def main() -> int:
     if proximo:
         # Al terminar, la portada usa estas plantillas: el aviso del mes siguiente y la tarjeta del
         # evento para ponerla la primera en Últimos eventos (date.max: sin el prefijo "Próximo")
-        bloque = (seccion_proximo(proximo) + seccion_teaser(mes_siguiente(proximo.fecha), comodin=True)
+        bloque = (seccion_proximo(proximo) + seccion_teaser(mes_siguiente(proximo.fecha), comodin=True,
+                                                               confirmada=fecha_confirmada(proximo.fecha, hoy))
                   + '    <template id="proximo-tarjeta">\n' + tarjeta(proximo, date.max) + '    </template>\n')
     else:
-        bloque = seccion_teaser(mes_siguiente(max(hoy, eventos[0].fecha)))
+        bloque = seccion_teaser(mes_siguiente(max(hoy, eventos[0].fecha)),
+                                confirmada=fecha_confirmada(eventos[0].fecha, hoy))
     nuevo = reemplazar(nuevo, P_INICIO, P_FIN, bloque, "    ")
 
     # Escribimos solo al final, cuando todo ha ido bien
