@@ -78,7 +78,7 @@ def descargar(url: str, intentos: int = 4) -> tuple[bytes, str]:
     """Descarga con pausa entre peticiones y reintentos si el servidor falla."""
     for n in range(intentos):
         time.sleep(1.5 if n == 0 else 15 * n)  # amables con Saraos
-        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "es-ES,es;q=0.9"})
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 return r.read(), r.headers.get("Content-Type", "")
@@ -160,19 +160,31 @@ def datos_exactos(pagina: str, slug: str) -> tuple[datetime | None, datetime | N
     return leer("startAt"), leer("endAt")
 
 
+def tras_etiqueta(lineas: list[str], etiquetas: tuple[str, ...], desde: int = 0) -> int:
+    """Posición de la línea que sigue a la etiqueta. Saraos la pone en español o en inglés."""
+    for i in range(desde, len(lineas)):
+        if lineas[i] in etiquetas:
+            return i + 1
+    raise ValueError(f"No encuentro {' / '.join(etiquetas)} en la página")
+
+
 def leer_evento(ruta: str, hoy: date) -> Evento:
     url = BASE + ruta
     pagina = texto(url)
     lineas = lineas_visibles(pagina)
 
-    i = lineas.index("¿Cuándo?")
-    m = re.search(r"(\d{1,2}) de ([a-záéíóú]+)(?: de (\d{4}))?", lineas[i + 1].lower())
-    if not m or m.group(2) not in MESES:
-        raise ValueError(f"No entiendo la fecha de {url}: {lineas[i + 1]!r}")
-    fecha = inferir_fecha(int(m.group(1)), MESES[m.group(2)], int(m.group(3)) if m.group(3) else None, hoy)
+    i = tras_etiqueta(lineas, ("¿Cuándo?", "When?"))
+    inicio, fin = datos_exactos(pagina, ruta.rsplit("-", 1)[-1])
+    if inicio:
+        fecha = inicio.date()  # con año, sin tener que deducirlo
+    else:
+        m = re.search(r"(\d{1,2}) de ([a-záéíóú]+)(?: de (\d{4}))?", lineas[i].lower())
+        if not m or m.group(2) not in MESES:
+            raise ValueError(f"No entiendo la fecha de {url}: {lineas[i]!r}")
+        fecha = inferir_fecha(int(m.group(1)), MESES[m.group(2)], int(m.group(3)) if m.group(3) else None, hoy)
 
-    j = lineas.index("¿Dónde?", i)
-    lugar, direccion = lineas[j + 1], lineas[j + 2]
+    j = tras_etiqueta(lineas, ("¿Dónde?", "Where?"), i)
+    lugar, direccion = lineas[j], lineas[j + 1]
 
     titulo = limpiar_titulo(meta(pagina, "og:title"))
     if not titulo:
@@ -187,10 +199,6 @@ def leer_evento(ruta: str, hoy: date) -> Evento:
                 break
     if cartel.startswith("/"):
         cartel = BASE + cartel
-
-    inicio, fin = datos_exactos(pagina, ruta.rsplit("-", 1)[-1])
-    if inicio:
-        fecha = inicio.date()  # con año, sin tener que deducirlo
 
     return Evento(url, titulo, fecha, ciudad_de(direccion, lugar), cartel,
                   inicio=inicio, fin=fin, lugar=lugar, direccion=direccion)
