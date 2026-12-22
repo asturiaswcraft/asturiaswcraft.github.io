@@ -372,7 +372,7 @@ def traducir(t: str, pagina: str) -> tuple[str, list[str]]:
         t = re.sub(r">(\d+) eventos? en ", lambda m: f">{m[1]} event{'s' if m[1] != '1' else ''} in ", t)
     if pagina == "inicio":
         # Aviso con la fecha ya confirmada: la línea del 📆 y el sello
-        t = re.sub(r"(📆</span><span>)(\d{1,2}), (\w+)<",
+        t = re.sub(r"(📆</span><span>)(\d{1,2}) de (\w+)<",
                    lambda m: f"{m[1]}{m[2]} {MONTHS[MESES.index(m[3])]}<", t)
         t = t.replace('aria-label="Fecha confirmada"', 'aria-label="Date confirmed"')
         t = t.replace(">Fecha</text>", ">Date</text>").replace(">confirmada</text>", ">confirmed</text>")

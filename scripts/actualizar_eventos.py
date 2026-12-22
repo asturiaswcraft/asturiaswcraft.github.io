@@ -290,7 +290,7 @@ def seccion_teaser(mes: date, comodin: bool = False, confirmada: date | None = N
         mes = confirmada
     nombre = MESES_LARGOS[mes.month - 1]
     if confirmada:
-        cuando = f'<span aria-hidden="true">📆</span><span>{confirmada.day}, {nombre}</span>'
+        cuando = f'<span aria-hidden="true">📆</span><span>{confirmada.day} de {nombre}</span>'
     else:
         cuando = (f'<span><span class="teaser__mes">{nombre.capitalize()} de {mes.year}</span>'
                   f'<small>Viernes por confirmar</small></span>')
