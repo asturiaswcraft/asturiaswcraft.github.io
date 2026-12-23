@@ -1156,11 +1156,10 @@ section[id] { scroll-margin-top: 12px; }
   .events > .event:not(:first-child) img { width: 84px; }
   .events > .event:not(:first-child) .event__meta { gap: 0 5px; font-size: 13px; }
   .event h3 { font-size: 16px; }
-  .more { margin-top: 16px; text-align: left; }
-  /* «Ver todos los eventos» como botón amarillo, igual que .button */
-  .more a { display: inline-block; padding: 14px 26px; background: var(--yellow); color: var(--ink); font-weight: 900; font-size: 18px; border-radius: var(--radius-control); }
+  .more { margin-top: 16px; }
+  /* «Ver todos los eventos» como botón amarillo pequeño, a la derecha */
+  .more a { display: inline-flex; gap: 6px; padding: 8px 12px; background: var(--yellow); color: var(--ink); font-weight: 900; font-size: 13px; border-radius: var(--radius-control); }
   .more a:hover { text-decoration: none; }
-  .more__flecha { display: none; }
 
   /* Equipo */
   .people--paused { margin-top: 18px; }
