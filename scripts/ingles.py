@@ -108,7 +108,7 @@ INICIO = [
     ("Últimos eventos", "Latest events"),
     ("La localización exacta puede cambiar en cada evento: echa un vistazo a cada convocatoria para saber dónde nos vemos.",
      "The exact location may vary for each event: check each event listing to find out where we're meeting."),
-    ("Ver todos los eventos →", "View all events →"),
+    ("Ver todos los eventos<", "View all events<"),
     ("Equipo actual", "Current team"),
     ("En pausa", "On a break"),
     ("Formamos parte de", "We're part of"),

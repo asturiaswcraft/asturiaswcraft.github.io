@@ -1151,11 +1151,16 @@ section[id] { scroll-margin-top: 12px; }
   .events > .event:first-child { margin-bottom: 8px; }
   .events > .event:first-child .event__body { padding: 12px 14px 14px; }
   .event__meta { gap: 0 6px; margin-bottom: 4px; font-size: 14px; }
-  /* En las tarjetas pequeñas no cabe en una línea: el lugar va debajo, sin la barra */
-  .events > .event:not(:first-child) .event__meta { flex-direction: column; }
-  .events > .event:not(:first-child) .event__meta i { display: none; }
+  /* Tarjetas pequeñas: miniatura y letra algo menores para que fecha y lugar quepan en una línea */
+  .events > .event:not(:first-child) { gap: 12px; }
+  .events > .event:not(:first-child) img { width: 84px; }
+  .events > .event:not(:first-child) .event__meta { gap: 0 5px; font-size: 13px; }
   .event h3 { font-size: 16px; }
-  .more { margin-top: 12px; }
+  .more { margin-top: 16px; text-align: left; }
+  /* «Ver todos los eventos» como botón amarillo, igual que .button */
+  .more a { display: inline-block; padding: 14px 26px; background: var(--yellow); color: var(--ink); font-weight: 900; font-size: 18px; border-radius: var(--radius-control); }
+  .more a:hover { text-decoration: none; }
+  .more__flecha { display: none; }
 
   /* Equipo */
   .people--paused { margin-top: 18px; }
@@ -1217,6 +1222,14 @@ section[id] { scroll-margin-top: 12px; }
 .thanks__logos .past-partner img { filter: none; opacity: 1; }
 .past-partner img[src*="oviedo"], .past-partner img[src*="talud"] { height: 44px; }
 .past-partner img[src*="gijon-ateneo"] { height: 40px; }
+@media (max-width: 374px) {
+  .events > .event:not(:first-child) img { width: 66px; } /* que quepa «25 de septiembre de 2026 / Oviedo» */
+}
+/* Pantallas muy estrechas: ahí no cabe en una línea y el lugar va debajo, sin la barra */
+@media (max-width: 350px) {
+  .events > .event:not(:first-child) .event__meta { flex-direction: column; }
+  .events > .event:not(:first-child) .event__meta i { display: none; }
+}
 @media (max-width: 480px) {
   .thanks__text { font-size: 15px; margin-bottom: 18px; }
   .thanks__logos { gap: 4px 18px; }
