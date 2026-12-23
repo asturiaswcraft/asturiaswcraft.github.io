@@ -668,7 +668,7 @@ section[id] { scroll-margin-top: 12px; }
   .person__name { font-size: 14px; }
   .people--paused .person { width: 110px; }
   .people--paused .person__avatar { width: 64px; height: 64px; }
-  .people--paused .person__name { font-size: 13px; }
+  .people--paused .person__name { width: min-content; font-size: 13px; } /* nombre y apellido en dos líneas, para que queden alineados */
 }
 
 /* Conferencias amigas */
