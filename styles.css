@@ -1425,6 +1425,10 @@ section[id] { scroll-margin-top: 12px; }
 @media (max-width: 640px) {
   .hero__lang { display: none; }
   .lang a { padding: 3px 8px; font-size: 12px; }
+  /* Las secciones, entre llaves suaves, como los títulos (el «/ ""» evita que se lean en voz alta) */
+  .mnav__lista > li > a:not(.mnav__cta)::before, .mnav__lista > li > a:not(.mnav__cta)::after { color: var(--blue); opacity: .5; }
+  .mnav__lista > li > a:not(.mnav__cta)::before { content: "{"; content: "{" / ""; margin-right: 3px; }
+  .mnav__lista > li > a:not(.mnav__cta)::after { content: "}"; content: "}" / ""; margin-left: 3px; }
   .mnav__lang { display: flex; padding-top: 8px; }
   .mnav__lang .lang { display: flex; width: 100%; }
   .mnav__lista .mnav__lang .lang a { flex: 1; text-align: center; }
